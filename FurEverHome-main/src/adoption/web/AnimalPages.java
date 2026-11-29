@@ -1,0 +1,356 @@
+package adoption.web;
+
+import adoption.exception.AdoptionException;
+import adoption.exception.AdoptionException.ValidationException;
+import adoption.model.Animal;
+import adoption.model.Animal.AdoptionStatus;
+import adoption.model.Animal.AnimalType;
+import adoption.model.Animal.ListingType;
+import adoption.model.Animal.Sex;
+import adoption.model.Animal.VaccinationStatus;
+import adoption.model.AnimalDetails;
+import adoption.model.AnimalFilter;
+import adoption.model.AnimalProfile;
+import adoption.model.User;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/* Feature 2 (browse and profiles) and Feature 3 (listing management). */
+final class AnimalPages {
+
+    private final Services s;
+
+    AnimalPages(Services services) {
+        this.s = services;
+    }
+
+    void register(WebApp app) {
+        app.get("/browse", this::browse);
+        app.get("/animal", this::animal);
+        app.get("/listings", this::myListings);
+        app.get("/listings/new", c -> c.html(listingForm(c, null, Map.of(), null)));
+        app.post("/listings/new", this::create);
+        app.get("/listings/edit", this::editForm);
+        app.post("/listings/edit", this::saveEdit);
+        app.post("/listings/status", this::changeStatus);
+        app.get("/listings/delete", this::confirmDelete);
+        app.post("/listings/delete", this::delete);
+    }
+
+    static <E extends Enum<E>> E enumOf(Class<E> type, String text) {
+        try {
+            return text == null || text.isBlank() ? null : Enum.valueOf(type, text.trim());
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    // ------------------------------------------------------------ browse
+
+    private void browse(Ctx c) throws Exception {
+        AnimalFilter filter = new AnimalFilter();
+        filter.setType(enumOf(AnimalType.class, c.get("type")));
+        filter.setListingType(enumOf(ListingType.class, c.get("listing")));
+        filter.setKeyword(c.get("q"));
+        filter.setVaccinatedOnly(c.checked("vacc"));
+        filter.setSpayedNeuteredOnly(c.checked("spay"));
+
+        List<Animal> animals = s.browse.browse(filter);
+        boolean filtered = !filter.toString().startsWith("None");
+
+        List<String[]> types = new ArrayList<>();
+        types.add(new String[]{"", "Any"});
+        types.addAll(View.enumOptions(AnimalType.values()));
+        List<String[]> listings = new ArrayList<>();
+        listings.add(new String[]{"", "Any"});
+        listings.addAll(View.enumOptions(ListingType.values()));
+
+        StringBuilder b = new StringBuilder();
+        b.append("<form class=\"card pad20 fgrid\" method=\"get\" action=\"/browse\">")
+                .append(View.input("q", "Name, breed or location", "text", c.get("q"), null, false))
+                .append(View.choice("type", "Animal", types, c.get("type"), false))
+                .append(View.choice("listing", "Listing", listings, c.get("listing"), false))
+                .append(View.checkbox("vacc", "Fully vaccinated only", filter.isVaccinatedOnly()))
+                .append(View.checkbox("spay", "Spayed or neutered only", filter.isSpayedNeuteredOnly()))
+                .append("<div class=\"btnrow\">").append(View.button("Apply filters", "btn-p btn-sm"))
+                .append(View.link("/browse", "Clear", "btn-s btn-sm")).append("</div></form>");
+
+        b.append("<div class=\"sm\">").append(animals.size()).append(animals.size() == 1 ? " animal" : " animals")
+                .append(" available").append(filtered ? " (filtered)" : "").append("</div>");
+        if (animals.isEmpty()) {
+            b.append(View.notice("No animals match your search.", false));
+        }
+        List<String> found = new ArrayList<>();
+        for (Animal a : animals) {
+            found.add(View.animalCard(a));
+        }
+        b.append(View.cards(found));
+        c.html(View.page(c, "Browse", "Browse animals", null, "browse", b.toString()));
+    }
+
+    // ------------------------------------------------------------ animal profile
+
+    private void animal(Ctx c) throws Exception {
+        int id = c.getInt("id", -1);
+        AnimalProfile profile = s.browse.getProfile(id);
+        Animal a = profile.getAnimal();
+        User me = c.user();
+        boolean mine = a.isPostedBy(me.getID());
+
+        StringBuilder b = new StringBuilder("<div class=\"cols2\"><div class=\"col-stack\">");
+        List<String> photos = a.getPhotos();
+        if (photos.isEmpty()) {
+            b.append("<div class=\"ph-ph bigph\">").append(View.icon(View.ICON_PAW)).append("</div>");
+        }
+        if (!photos.isEmpty()) {
+            b.append("<div class=\"heroimg\"><img class=\"cover\" src=\"").append(View.esc(View.photoUrl(photos.get(0))))
+                    .append("\" alt=\"").append(View.esc(a.getType())).append(" named ").append(View.esc(a.getName())).append("\"></div>");
+            if (photos.size() > 1) {
+                b.append("<div class=\"thumbs\">");
+                for (String p : photos) {
+                    b.append("<a href=\"").append(View.esc(View.photoUrl(p))).append("\" target=\"_blank\"><img src=\"")
+                            .append(View.esc(View.photoUrl(p))).append("\" alt=\"Photo of ").append(View.esc(a.getName())).append("\"></a>");
+                }
+                b.append("</div>");
+            }
+        }
+        b.append("</div><div class=\"col-stack\">");
+        b.append("<div class=\"row sb g8\"><div><div class=\"h1\">").append(View.esc(a.getName())).append("</div>")
+                .append("<div class=\"m\">").append(View.esc(a.getType())).append(" · ").append(View.esc(a.getBreed()))
+                .append("</div></div>").append(View.statusPill(a.getStatus())).append("</div>");
+        b.append("<div class=\"row g6 wrap\"><span class=\"tag\">").append(View.esc(a.getAgeDisplay())).append("</span><span class=\"tag\">")
+                .append(View.esc(a.getSex())).append("</span><span class=\"tag\">").append(View.esc(a.getSizeCategory()))
+                .append("</span><span class=\"tag ").append(a.getListingType() == ListingType.ADOPTION ? "t-ad" : "t-re").append("\">")
+                .append(View.esc(a.getListingType())).append("</span></div>");
+
+        b.append("<div class=\"card pad\">")
+                .append(View.kv("Location", a.getLocation()))
+                .append(View.kv("Weight", a.getWeight() + " kg (" + a.getSizeCategory() + ")"))
+                .append(View.kv("Appearance", a.getAppearance()))
+                .append(View.kv("Health condition", a.getHealthCondition()))
+                .append(View.kv("Vaccination", a.getVaccinationStatus().toString()))
+                .append(View.kv("Spayed / neutered", a.isSpayedNeutered() ? "Yes" : "No"))
+                .append(View.kv("Personality", a.getPersonality()))
+                .append(View.kv("Care requirements", a.getCareRequirements()))
+                .append("</div>");
+
+        b.append("<div class=\"card pad\"><div class=\"cap\" style=\"margin-bottom:6px\">Posted by</div>")
+                .append(View.kv("Name", profile.getPosterName()))
+                .append(View.kv("Mobile", profile.getPosterMobile()))
+                .append(View.kv("Email", profile.getPosterEmail())).append("</div>");
+
+        b.append("<div class=\"btnrow\">");
+        if (mine) {
+            b.append(View.link("/listings/edit?id=" + a.getID(), "Edit listing", "btn-s"))
+                    .append(View.link("/listings/delete?id=" + a.getID(), "Remove", "btn-ds"));
+            b.append("</div><form class=\"card pad col g12\" method=\"post\" action=\"/listings/status\">").append(View.csrf(c))
+                    .append("<input type=\"hidden\" name=\"id\" value=\"").append(a.getID()).append("\">")
+                    .append(View.choice("status", "Adoption status", View.enumOptions(AdoptionStatus.values()), a.getStatus().name(), true))
+                    .append(View.button("Update status", "btn-p btn-sm")).append("</form>");
+        } else {
+            if (a.getStatus() == AdoptionStatus.AVAILABLE) {
+                b.append(View.link("/apply?animal=" + a.getID(), "Apply to adopt", "btn-p"));
+            } else {
+                b.append("<span class=\"btn btn-off\">Not available right now</span>");
+            }
+            b.append(View.link("/guide?type=" + a.getType().name(), "Care guide for " + a.getType(), "btn-s")).append("</div>");
+        }
+        b.append("</div></div>");
+        c.html(View.page(c, a.getName(), "Animal profile", mine ? "/listings" : "/browse", mine ? "listings" : "browse", b.toString()));
+    }
+
+    // ------------------------------------------------------------ my listings
+
+    private void myListings(Ctx c) throws Exception {
+        List<Animal> mine = s.animalService.getListingsOf(c.user());
+        StringBuilder b = new StringBuilder();
+        b.append("<div class=\"btnrow\">").append(View.link("/listings/new", "Post an animal", "btn-p btn-sm"))
+                .append(View.link("/applications?tab=review", "Review applications", "btn-s btn-sm")).append("</div>");
+        if (mine.isEmpty()) {
+            b.append(View.notice("You have not posted any animals yet.", false));
+        }
+        List<String> mineCards = new ArrayList<>();
+        for (Animal a : mine) {
+            mineCards.add(View.animalCard(a));
+        }
+        b.append(View.cards(mineCards));
+        c.html(View.page(c, "My listings", "My listings", null, "listings", b.toString()));
+    }
+
+    // ------------------------------------------------------------ listing form
+
+    private Map<String, String> valuesOf(AnimalDetails d) {
+        Map<String, String> v = new HashMap<>();
+        v.put("type", d.getType().name());
+        v.put("name", d.getName());
+        v.put("breed", d.getBreed());
+        v.put("years", String.valueOf(d.getAgeMonths() / 12));
+        v.put("months", String.valueOf(d.getAgeMonths() % 12));
+        v.put("sex", d.getSex().name());
+        v.put("weight", String.valueOf(d.getWeight()));
+        v.put("appearance", d.getAppearance());
+        v.put("health", d.getHealthCondition());
+        v.put("vacc", d.getVaccinationStatus().name());
+        v.put("spayed", d.isSpayedNeutered() ? "true" : "false");
+        v.put("personality", d.getPersonality());
+        v.put("care", d.getCareRequirements());
+        v.put("location", d.getLocation());
+        v.put("listing", d.getListingType().name());
+        return v;
+    }
+
+    private String listingForm(Ctx c, Animal editing, Map<String, String> v, String error) {
+        boolean edit = editing != null;
+        if (v.isEmpty() && edit) {
+            v = valuesOf(editing.toDetails());
+        }
+        StringBuilder b = new StringBuilder();
+        b.append("<form method=\"post\" action=\"").append(edit ? "/listings/edit" : "/listings/new")
+                .append("\" enctype=\"multipart/form-data\" class=\"fgrid\">").append(View.csrf(c));
+        if (edit) {
+            b.append("<input type=\"hidden\" name=\"id\" value=\"").append(editing.getID()).append("\">");
+        }
+        b.append(View.choice("type", "Animal type", View.enumOptions(AnimalType.values()), View.val(v, "type"), true))
+                .append(View.input("name", "Name", "text", View.val(v, "name"), null, true))
+                .append(View.input("breed", "Breed", "text", View.val(v, "breed"), "Example: Puspin, Aspin, Shih Tzu", true))
+                .append("<div class=\"grid2\">").append(View.input("years", "Age (years)", "number", View.val(v, "years"), null, true))
+                .append(View.input("months", "Age (months)", "number", View.val(v, "months"), null, true)).append("</div>")
+                .append(View.choice("sex", "Sex", View.enumOptions(Sex.values()), View.val(v, "sex"), true))
+                .append(View.input("weight", "Weight (kg)", "number", View.val(v, "weight"), null, true))
+                .append(View.textarea("appearance", "Appearance", View.val(v, "appearance"), "Color, coat, markings.", true))
+                .append(View.textarea("health", "Health condition", View.val(v, "health"), null, true))
+                .append(View.choice("vacc", "Vaccination status", View.enumOptions(VaccinationStatus.values()), View.val(v, "vacc"), true))
+                .append(View.checkbox("spayed", "Spayed or neutered", "true".equals(View.val(v, "spayed"))))
+                .append(View.textarea("personality", "Personality", View.val(v, "personality"), null, true))
+                .append(View.textarea("care", "Care requirements", View.val(v, "care"), "Food, grooming, medicine, space.", true))
+                .append(View.input("location", "Location", "text", View.val(v, "location"), "Barangay, city", true))
+                .append(View.choice("listing", "Adoption or rehoming", View.enumOptions(ListingType.values()), View.val(v, "listing"), true));
+
+        b.append("<div class=\"field\"><label class=\"lbl\" for=\"photos\">Photos")
+                .append(edit ? " <span class=\"m\" style=\"font-weight:400\">(optional)</span>" : "")
+                .append("</label><input class=\"input\" id=\"photos\" name=\"photos\" type=\"file\" multiple accept=\".jpg,.jpeg,.png\"")
+                .append(edit ? "" : " required").append("><div class=\"hint\">")
+                .append(edit ? "Choose new photos only if you want to replace the current ones. " : "")
+                .append("Up to 7 photos, JPG or PNG, 50 MB each.</div></div>");
+        b.append(View.button(edit ? "Save changes" : "Post animal", "btn-p btn-w")).append("</form>");
+
+        if (error != null) {
+            c.session.setFlash(error, true);
+        }
+        return View.page(c, edit ? "Edit listing" : "Post an animal",
+                edit ? "Edit listing" : "Post an animal", edit ? "/animal?id=" + editing.getID() : "/listings", "post", b.toString());
+    }
+
+    private AnimalDetails readDetails(Ctx c) throws ValidationException {
+        AnimalDetails d = new AnimalDetails();
+        d.setType(enumOf(AnimalType.class, c.get("type")));
+        d.setName(c.get("name"));
+        d.setBreed(c.get("breed"));
+        int years = c.get("years").isBlank() ? 0 : AuthPages.parseNumber(c.get("years"));
+        int months = c.get("months").isBlank() ? 0 : AuthPages.parseNumber(c.get("months"));
+        if (years < 0 || months < 0) {
+            throw new ValidationException("Please enter a valid number.");
+        }
+        d.setAgeMonths(years * 12 + months);
+        d.setSex(enumOf(Sex.class, c.get("sex")));
+        try {
+            d.setWeight(c.get("weight").isBlank() ? 0 : Double.parseDouble(c.get("weight")));
+        } catch (NumberFormatException e) {
+            throw new ValidationException("Please enter a valid number.");
+        }
+        d.setAppearance(c.get("appearance"));
+        d.setHealthCondition(c.get("health"));
+        d.setVaccinationStatus(enumOf(VaccinationStatus.class, c.get("vacc")));
+        d.setSpayedNeutered(c.checked("spayed"));
+        d.setPersonality(c.get("personality"));
+        d.setCareRequirements(c.get("care"));
+        d.setLocation(c.get("location"));
+        d.setListingType(enumOf(ListingType.class, c.get("listing")));
+        return d;
+    }
+
+    private void create(Ctx c) throws Exception {
+        List<Path> temps = new ArrayList<>();
+        try {
+            AnimalDetails details = readDetails(c);
+            temps = Uploads.toTemp(c.filesOf("photos"));
+            details.setPhotos(Uploads.paths(temps));
+            Animal saved = s.animalService.postAnimal(c.user(), details);
+            c.redirect("/animal?id=" + saved.getID(), "Your animal was posted.");
+        } catch (AdoptionException e) {
+            c.html(listingForm(c, null, c.asValues(), e.getMessage()));
+        } finally {
+            Uploads.delete(temps);
+        }
+    }
+
+    private void editForm(Ctx c) throws Exception {
+        Animal a = s.animalService.getAnimal(c.getInt("id", -1));
+        if (!a.isPostedBy(c.user().getID())) {
+            c.redirectError("/listings", "You can only edit/remove your own listings.");
+            return;
+        }
+        c.html(listingForm(c, a, Map.of(), null));
+    }
+
+    private void saveEdit(Ctx c) throws Exception {
+        int id = c.getInt("id", -1);
+        List<Path> temps = new ArrayList<>();
+        try {
+            AnimalDetails details = readDetails(c);
+            temps = Uploads.toTemp(c.filesOf("photos"));
+            boolean replace = !temps.isEmpty();
+            if (replace) {
+                details.setPhotos(Uploads.paths(temps));
+            }
+            s.animalService.editAnimal(c.user(), id, details, replace);
+            c.redirect("/animal?id=" + id, "Listing updated.");
+        } catch (AdoptionException e) {
+            Animal a = s.animalService.getAnimal(id);
+            c.html(listingForm(c, a, c.asValues(), e.getMessage()));
+        } finally {
+            Uploads.delete(temps);
+        }
+    }
+
+    // ------------------------------------------------------------ status and delete
+
+    private void changeStatus(Ctx c) throws Exception {
+        int id = c.getInt("id", -1);
+        try {
+            AdoptionStatus status = enumOf(AdoptionStatus.class, c.get("status"));
+            s.animalService.updateStatus(c.user(), id, status);
+            c.redirect("/animal?id=" + id, "Status updated.");
+        } catch (AdoptionException e) {
+            c.redirectError("/animal?id=" + id, e.getMessage());
+        }
+    }
+
+    private void confirmDelete(Ctx c) throws Exception {
+        Animal a = s.animalService.getAnimal(c.getInt("id", -1));
+        if (!a.isPostedBy(c.user().getID())) {
+            c.redirectError("/listings", "You can only edit/remove your own listings.");
+            return;
+        }
+        String body = "<div class=\"confirm\"><h2 class=\"h2\">Remove " + View.esc(a.getName()) + "?</h2>"
+                + "<p class=\"m\">This deletes the listing and its photos. This cannot be undone.</p>"
+                + "<form class=\"stack\" method=\"post\" action=\"/listings/delete\">" + View.csrf(c)
+                + "<input type=\"hidden\" name=\"id\" value=\"" + a.getID() + "\">"
+                + View.button("Yes, remove it", "btn-d btn-w")
+                + View.link("/animal?id=" + a.getID(), "Keep it", "btn-s btn-w") + "</form></div>";
+        c.html(View.page(c, "Remove listing", "Remove listing", "/animal?id=" + a.getID(), "listings", body));
+    }
+
+    private void delete(Ctx c) throws Exception {
+        try {
+            s.animalService.removeAnimal(c.user(), c.getInt("id", -1));
+            c.redirect("/listings", "Listing removed.");
+        } catch (AdoptionException e) {
+            c.redirectError("/listings", e.getMessage());
+        }
+    }
+}
