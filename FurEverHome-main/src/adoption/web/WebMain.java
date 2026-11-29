@@ -8,11 +8,6 @@ import java.net.InetSocketAddress;
 import java.net.URI;
 import java.util.concurrent.Executors;
 
-/*
- * Starts the FurEver Home website on this computer.
- * Run it from the project root (the folder that has data/ and uploads/).
- * Then open http://localhost:8080 in a browser.
- */
 public class WebMain {
 
     public static void main(String[] args) throws Exception {
