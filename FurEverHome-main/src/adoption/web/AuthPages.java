@@ -37,30 +37,57 @@ final class AuthPages {
 
     private void home(Ctx c) throws Exception {
         if (!c.loggedIn()) {
-            String sheet = "<h2 class=\"h2\">Welcome</h2>"
-                    + "<p class=\"m\">Find a pet to adopt, or help one find a new home. "
-                    + "Every adopter takes a short readiness assessment first, so each animal goes to a prepared family.</p>"
-                    + "<div class=\"stack\">" + View.link("/register", "Create an account", "btn-p btn-w")
-                    + View.link("/login", "Log in", "btn-s btn-w") + "</div>";
-            c.html(View.heroPage(c, "Welcome", "Responsible Pet Adoption and Rehoming", sheet));
+            c.redirect("/login");
             return;
         }
-
-        User user = c.user();
-        StringBuilder b = new StringBuilder();
-        b.append("<div><div class=\"h2\">Hello, ").append(View.esc(user.getFirstName())).append("</div>")
-                .append("<div class=\"m\">What would you like to do today?</div></div>");
-        b.append("<div class=\"qgrid\">")
-                .append(tile("/browse", View.ICON_SEARCH, "Browse animals", "Find a pet"))
-                .append(tile("/listings/new", View.ICON_PLUS, "Post an animal", "Rehome or list"))
-                .append(tile("/listings", View.ICON_LIST, "My listings", "Manage your animals"))
-                .append(tile("/assessment", View.ICON_CHECK, "Readiness test", "Before you apply"))
-                .append(tile("/applications", View.ICON_DOC, "Applications", "Track and review"))
-                .append(tile("/guide", View.ICON_BOOK, "Care and costs", "Be prepared"))
-                .append("</div>");
-
         List<Animal> latest = s.browse.browse(null);
-        b.append("<div class=\"sec-h\"><h2 class=\"h3\">Newly posted</h2><a class=\"link\" href=\"/browse\">See all</a></div>");
+        Animal featured = null;
+        for (Animal a : latest) {
+            if (!a.getPhotos().isEmpty()) {
+                featured = a;
+                break;
+            }
+        }
+        StringBuilder b = new StringBuilder();
+        boolean in = c.loggedIn();
+
+        String headline = in
+                ? "Hello, <em>" + View.esc(c.user().getFirstName()) + "</em>"
+                : "Find a pet to <em>adopt</em>, or help one find a new home";
+        String intro = in
+                ? "What would you like to do today?"
+                : "Find a pet to adopt, or help one find a new home. "
+                + "Every adopter takes a short readiness assessment first, so each animal goes to a prepared family.";
+        b.append("<section class=\"hero2\"><div class=\"col g16\"><span class=\"eyebrow\">Responsible Pet Adoption and Rehoming</span>")
+                .append("<h1>").append(headline).append("</h1><p>").append(intro).append("</p>")
+                .append("<div class=\"ctas\">").append(View.link("/browse", "Browse animals", "btn-p"))
+                .append(View.link("/listings/new", "Post an animal", "btn-s")).append("</div>")
+                .append("<div class=\"stat\"><div><b>").append(latest.size()).append("</b><span>animals available now</span></div></div></div>")
+                .append("<div class=\"pic\">");
+        if (featured != null) {
+            b.append("<div class=\"frame\"><img src=\"").append(View.esc(View.photoUrl(featured.getPhotos().get(0)))).append("\" alt=\"")
+                    .append(View.esc(featured.getType())).append(" named ").append(View.esc(featured.getName())).append("\"></div>")
+                    .append("<div class=\"badge2\">").append(View.esc(featured.getListingType())).append("</div>")
+                    .append("<div class=\"cap2\"><span class=\"ok\">").append(View.icon(View.ICON_CHECK)).append("</span><div>")
+                    .append(View.esc(featured.getName())).append("<span>").append(View.esc(featured.getBreed()))
+                    .append(" · ").append(View.esc(featured.getStatus())).append("</span></div></div>");
+        } else {
+            b.append("<div class=\"frame\">").append(View.icon(View.ICON_PAW)).append("</div>");
+        }
+        b.append("</div></section>");
+
+        if (in) {
+            b.append("<section class=\"sec\"><div class=\"qgrid\">")
+                    .append(tile("/browse", View.ICON_SEARCH, "Browse animals", "Find a pet"))
+                    .append(tile("/listings/new", View.ICON_PLUS, "Post an animal", "Rehome or list"))
+                    .append(tile("/listings", View.ICON_LIST, "My listings", "Manage your animals"))
+                    .append(tile("/assessment", View.ICON_CHECK, "Readiness test", "Before you apply"))
+                    .append(tile("/applications", View.ICON_DOC, "Applications", "Track and review"))
+                    .append(tile("/guide", View.ICON_BOOK, "Care and costs", "Be prepared"))
+                    .append("</div></section>");
+        }
+
+        b.append("<section class=\"sec\"><div class=\"sech\"><h2>Newly posted</h2><a class=\"link\" href=\"/browse\">See all</a></div>");
         if (latest.isEmpty()) {
             b.append("<p class=\"m\">No animals are available right now.</p>");
         }
@@ -68,8 +95,25 @@ final class AuthPages {
         for (int i = 0; i < Math.min(6, latest.size()); i++) {
             latestCards.add(View.animalCard(latest.get(i)));
         }
-        b.append(View.cards(latestCards));
-        c.html(View.page(c, "Home", null, null, "home", b.toString()));
+        b.append(View.cards(latestCards)).append("</section>");
+
+        b.append("<section class=\"sec\"><div class=\"sech\"><h2>How adoption works</h2></div><div class=\"steps\">")
+                .append(step("1", "Browse animals", "Find an animal that fits your home."))
+                .append(step("2", "Take the readiness assessment", "A short questionnaire before you apply."))
+                .append(step("3", "Apply", "Submit your application with your assessment result."))
+                .append(step("4", "Poster decides", "The poster approves or rejects, and you track the status."))
+                .append("</div></section>");
+
+        b.append("<section class=\"own\"><div><h2>Responsible pet ownership</h2>")
+                .append("<p>Read basic pet care information and the estimated long-term costs before you apply, ")
+                .append("so you know the commitment of caring for an animal for life.</p></div>")
+                .append(View.link("/guide", "Read the care guide", "btn-pe")).append("</section>");
+
+        c.html(View.page(c, in ? "Home" : "Welcome", null, null, "home", b.toString()));
+    }
+
+    private String step(String n, String title, String text) {
+        return "<div class=\"stepc\"><span class=\"num\">" + n + "</span><b>" + title + "</b><span>" + text + "</span></div>";
     }
 
     private String tile(String href, String icon, String title, String sub) {

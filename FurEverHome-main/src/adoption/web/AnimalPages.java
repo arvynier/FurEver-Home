@@ -70,7 +70,7 @@ final class AnimalPages {
         listings.addAll(View.enumOptions(ListingType.values()));
 
         StringBuilder b = new StringBuilder();
-        b.append("<form class=\"card pad20 fgrid\" method=\"get\" action=\"/browse\">")
+        b.append("<form class=\"card pad20 filterbar\" method=\"get\" action=\"/browse\">")
                 .append(View.input("q", "Name, breed or location", "text", c.get("q"), null, false))
                 .append(View.choice("type", "Animal", types, c.get("type"), false))
                 .append(View.choice("listing", "Listing", listings, c.get("listing"), false))
@@ -210,33 +210,40 @@ final class AnimalPages {
         }
         StringBuilder b = new StringBuilder();
         b.append("<form method=\"post\" action=\"").append(edit ? "/listings/edit" : "/listings/new")
-                .append("\" enctype=\"multipart/form-data\" class=\"fgrid\">").append(View.csrf(c));
+                .append("\" enctype=\"multipart/form-data\" class=\"card formcard\">").append(View.csrf(c));
         if (edit) {
             b.append("<input type=\"hidden\" name=\"id\" value=\"").append(editing.getID()).append("\">");
         }
-        b.append(View.choice("type", "Animal type", View.enumOptions(AnimalType.values()), View.val(v, "type"), true))
+        b.append("<section class=\"fsec\"><h3>Basic details</h3><div class=\"fgrid\">")
+                .append(View.choice("type", "Animal type", View.enumOptions(AnimalType.values()), View.val(v, "type"), true))
                 .append(View.input("name", "Name", "text", View.val(v, "name"), null, true))
                 .append(View.input("breed", "Breed", "text", View.val(v, "breed"), "Example: Puspin, Aspin, Shih Tzu", true))
                 .append("<div class=\"grid2\">").append(View.input("years", "Age (years)", "number", View.val(v, "years"), null, true))
                 .append(View.input("months", "Age (months)", "number", View.val(v, "months"), null, true)).append("</div>")
                 .append(View.choice("sex", "Sex", View.enumOptions(Sex.values()), View.val(v, "sex"), true))
                 .append(View.input("weight", "Weight (kg)", "number", View.val(v, "weight"), null, true))
+                .append(View.choice("listing", "Adoption or rehoming", View.enumOptions(ListingType.values()), View.val(v, "listing"), true))
+                .append("</div></section>");
+        b.append("<section class=\"fsec\"><h3>Appearance and health</h3><div class=\"fgrid\">")
                 .append(View.textarea("appearance", "Appearance", View.val(v, "appearance"), "Color, coat, markings.", true))
                 .append(View.textarea("health", "Health condition", View.val(v, "health"), null, true))
                 .append(View.choice("vacc", "Vaccination status", View.enumOptions(VaccinationStatus.values()), View.val(v, "vacc"), true))
                 .append(View.checkbox("spayed", "Spayed or neutered", "true".equals(View.val(v, "spayed"))))
+                .append("</div></section>");
+        b.append("<section class=\"fsec\"><h3>Personality and care</h3><div class=\"fgrid\">")
                 .append(View.textarea("personality", "Personality", View.val(v, "personality"), null, true))
                 .append(View.textarea("care", "Care requirements", View.val(v, "care"), "Food, grooming, medicine, space.", true))
-                .append(View.input("location", "Location", "text", View.val(v, "location"), "Barangay, city", true))
-                .append(View.choice("listing", "Adoption or rehoming", View.enumOptions(ListingType.values()), View.val(v, "listing"), true));
-
+                .append("</div></section>");
+        b.append("<section class=\"fsec\"><h3>Location and photos</h3><div class=\"fgrid\">")
+                .append(View.input("location", "Location", "text", View.val(v, "location"), "Barangay, city", true));
         b.append("<div class=\"field\"><label class=\"lbl\" for=\"photos\">Photos")
                 .append(edit ? " <span class=\"m\" style=\"font-weight:400\">(optional)</span>" : "")
                 .append("</label><input class=\"input\" id=\"photos\" name=\"photos\" type=\"file\" multiple accept=\".jpg,.jpeg,.png\"")
                 .append(edit ? "" : " required").append("><div class=\"hint\">")
                 .append(edit ? "Choose new photos only if you want to replace the current ones. " : "")
-                .append("Up to 7 photos, JPG or PNG, 50 MB each.</div></div>");
-        b.append(View.button(edit ? "Save changes" : "Post animal", "btn-p btn-w")).append("</form>");
+                .append("Up to 7 photos, JPG or PNG, 50 MB each.</div></div></div></section>");
+        b.append("<div class=\"formfoot\">").append(View.button(edit ? "Save changes" : "Post animal", "btn-p"))
+                .append(View.link(edit ? "/animal?id=" + editing.getID() : "/listings", "Cancel", "btn-s")).append("</div></form>");
 
         if (error != null) {
             c.session.setFlash(error, true);

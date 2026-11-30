@@ -82,23 +82,36 @@ final class View {
             h.append("<h1>").append(esc(heading)).append("</h1></div>");
         }
         flash(h, c);
-        h.append("<main class=\"main\">").append(body).append("</main></div></div></body></html>");
+        h.append("<main class=\"main\">").append(body).append("</main></div>").append(footer(c)).append("</div></body></html>");
         return h.toString();
     }
 
-    /* Login, register and welcome: blue panel on the left, the form on the right. */
+    /* Login and register: split screen, blue panel on the left and the form on the right. */
     static String heroPage(Ctx c, String title, String subtitle, String sheet) {
         StringBuilder h = new StringBuilder();
         head(h, title);
-        h.append("<div class=\"split\"><div class=\"left hero paw\">")
-                .append("<span class=\"dicon\" style=\"background:#fff;color:#2A5793\">").append(icon(ICON_PAW)).append("</span>")
-                .append("<h1 class=\"bigname\">FurEver Home</h1><div class=\"tagline\">").append(esc(subtitle)).append("</div>")
-                .append("<ul class=\"points\"><li>Browse animals that need a home</li><li>Take a short readiness assessment</li>")
-                .append("<li>Apply, and track your application</li><li>Post an animal you need to rehome</li></ul></div>")
-                .append("<div class=\"right\"><div class=\"box\">");
+        boolean register = "Register".equals(title);
+        h.append("<div class=\"authbg2\"><div class=\"authsplit").append(register ? " wide" : "").append("\">")
+                .append("<aside class=\"authleft\"><a class=\"logo wl\" href=\"/\"><span class=\"mark\">").append(icon(ICON_PAW))
+                .append("</span>FurEver Home</a><div class=\"grow\"></div><h2>").append(esc(subtitle)).append("</h2>")
+                .append("<div class=\"tg\">Responsible Pet Adoption and Rehoming</div>")
+                .append("<ul><li>Browse animals that need a home</li><li>Take a short readiness assessment</li>")
+                .append("<li>Apply, and track your application</li><li>Post an animal you need to rehome</li></ul>")
+                .append("<div class=\"grow\"></div>")
+                .append(register ? "<a class=\"btn\" href=\"/login\">Log in</a>" : "<a class=\"btn\" href=\"/register\">Create an account</a>")
+                .append("</aside><section class=\"authright\">");
         flash(h, c);
-        h.append(sheet).append("</div></div></div></body></html>");
+        h.append(sheet).append("</section></div></div></body></html>");
         return h.toString();
+    }
+
+    private static String footer(Ctx c) {
+        StringBuilder f = new StringBuilder("<footer class=\"foot\"><div class=\"in\"><a class=\"logo\" href=\"/\"><span class=\"mark\">")
+                .append(icon(ICON_PAW)).append("</span>FurEver Home</a><div class=\"links\">");
+        if (c.loggedIn()) {
+            f.append("<a href=\"/browse\">Browse</a><a href=\"/listings/new\">Post an animal</a><a href=\"/guide\">Care guide</a>");
+        }
+        return f.append("</div><span>Responsible Pet Adoption and Rehoming</span></div></footer>").toString();
     }
 
     private static void head(StringBuilder h, String title) {
@@ -251,7 +264,7 @@ final class View {
 
     static String animalCard(Animal a) {
         return "<a class=\"card acard\" href=\"/animal?id=" + a.getID() + "\">" + cover(a, 104, 120)
-                + "<div class=\"col g4 f1\" style=\"padding:2px 0\">"
+                + "<div class=\"info\">"
                 + "<div class=\"row sb g8\"><div class=\"h3\">" + esc(a.getName()) + "</div>" + statusPill(a.getStatus()) + "</div>"
                 + "<div class=\"sm\">" + esc(a.getType()) + " · " + esc(a.getBreed()) + "</div>"
                 + "<div class=\"row g6 wrap\" style=\"margin-top:2px\"><span class=\"tag\">" + esc(a.getAgeDisplay()) + "</span>"

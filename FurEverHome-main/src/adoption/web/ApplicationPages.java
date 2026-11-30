@@ -116,7 +116,7 @@ final class ApplicationPages {
             if (mine.isEmpty()) {
                 b.append(View.notice("You have not applied for any animal yet. <a class=\"link\" href=\"/browse\">Browse animals</a>", false));
             }
-            b.append("<div class=\"cards\">");
+            b.append("<div class=\"cards wide\">");
             for (AdoptionApplication a : reversed(mine)) {
                 b.append(card("/applications/view?id=" + a.getID(), s.applications.getAnimalName(a.getAnimalID()),
                         "Application #" + a.getID(), a));
@@ -129,7 +129,7 @@ final class ApplicationPages {
             if (forMe.isEmpty()) {
                 b.append(View.notice("No one has applied for your animals yet.", false));
             }
-            b.append("<div class=\"cards\">");
+            b.append("<div class=\"cards wide\">");
             for (AdoptionApplication a : reversed(forMe)) {
                 String who = s.users.findByID(a.getApplicantID()).map(User::getFullName).orElse("Unknown applicant");
                 b.append(card("/applications/review?id=" + a.getID(), s.applications.getAnimalName(a.getAnimalID()),
