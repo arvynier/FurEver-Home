@@ -13,7 +13,7 @@ import java.util.concurrent.Executors;
  * Run it from the project root (the folder that has data/ and uploads/).
  * Then open http://localhost:8080 in a browser.
  */
-public class WebMain {
+public class Main {
 
     public static void main(String[] args) throws Exception {
         Services services = new Services();
