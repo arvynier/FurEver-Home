@@ -3,6 +3,8 @@ package adoption.service;
 import adoption.exception.AdoptionException;
 import adoption.exception.AdoptionException.AuthenticationException;
 import adoption.exception.AdoptionException.DuplicateEmailException;
+import adoption.exception.AdoptionException.NotFoundException;
+import adoption.model.PublicProfile;
 import adoption.model.User;
 import adoption.repository.UserRepository;
 import adoption.utility.InputValidator;
@@ -65,5 +67,32 @@ public class AuthService {
         User updated = current.withProfile(firstName.trim(), lastName.trim(), mobileNumber.trim(), age, address.trim(), profilePicturePath);
         userRepository.update(updated);
         return updated;
+    }
+
+    /* Account details + public profile saved together in one write. Old 7-argument version above still works. */
+    public User updateProfile(User current, String firstName, String lastName, String mobileNumber, int age, String address, String profilePicturePath,
+                              String bio, String instagram, String facebook, String publicLocation, boolean showLocation, boolean showMobile) throws AdoptionException {
+        InputValidator.validateName(firstName, "First name");
+        InputValidator.validateName(lastName, "Last name");
+        InputValidator.validateMobileNumber(mobileNumber);
+        InputValidator.validateAge(age);
+        InputValidator.validateAddress(address);
+        InputValidator.validateProfilePicture(profilePicturePath);
+        InputValidator.validateBio(bio);
+        InputValidator.validatePublicLocation(publicLocation);
+        String cleanInstagram = InputValidator.validateHandle(instagram, "Instagram");
+        String cleanFacebook = InputValidator.validateHandle(facebook, "Facebook");
+
+        User updated = current
+                .withProfile(firstName.trim(), lastName.trim(), mobileNumber.trim(), age, address.trim(), profilePicturePath)
+                .withPublicProfile(bio, cleanInstagram, cleanFacebook, publicLocation, showLocation, showMobile);
+        userRepository.update(updated);
+        return updated;
+    }
+
+    /* What visitors are allowed to see about a user. */
+    public PublicProfile getPublicProfile(int userID) throws AdoptionException {
+        User user = userRepository.findByID(userID).orElseThrow(() -> new NotFoundException("That user was not found."));
+        return new PublicProfile(user);
     }
 }

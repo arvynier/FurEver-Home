@@ -11,7 +11,8 @@ public class UserRepository extends CsvRepository<User> {
     private static final Path defaultFile = Path.of("data", "users.csv");
     
     private static final String[] HEADERS = {
-        "id", "firstname", "lastname", "email", "password_salt", "password_hash", "mobilenumber", "age", "address", "profilepicturepath"
+        "id", "firstname", "lastname", "email", "password_salt", "password_hash", "mobilenumber", "age", "address", "profilepicturepath",
+        "bio", "instagram", "facebook", "public_location", "show_location", "show_mobile"
     };
 
     public UserRepository() {
@@ -91,7 +92,13 @@ public class UserRepository extends CsvRepository<User> {
             user.getMobileNumber(),
             String.valueOf(user.getAge()),
             user.getAddress(),
-            user.getProfilePicturePath()
+            user.getProfilePicturePath(),
+            user.getBio(),
+            user.getInstagram(),
+            user.getFacebook(),
+            user.getPublicLocation(),
+            String.valueOf(user.isShowLocation()),
+            String.valueOf(user.isShowMobile())
         };
     }
 
@@ -107,8 +114,19 @@ public class UserRepository extends CsvRepository<User> {
             row[8],
             row[9],
             row[4],
-            row[5]
+            row[5],
+            // Older users.csv rows have only 10 columns: the new ones default to empty / private.
+            extra(row, 10),
+            extra(row, 11),
+            extra(row, 12),
+            extra(row, 13),
+            Boolean.parseBoolean(extra(row, 14)),
+            Boolean.parseBoolean(extra(row, 15))
         );
+    }
+
+    private static String extra(String[] row, int index) {
+        return index < row.length ? row[index] : "";
     }
 
     private String normalize(String email) {

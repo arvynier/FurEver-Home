@@ -39,7 +39,7 @@ final class ApplicationPages {
         int animalID = c.getInt("animal", -1);
         Animal a = s.animalService.getAnimal(animalID);
         StringBuilder b = new StringBuilder();
-        b.append(View.animalCard(a));
+        b.append(View.animalCard(a, s.posterOf(a)));
 
         String blocked = null;
         if (a.isPostedBy(c.user().getID())) {

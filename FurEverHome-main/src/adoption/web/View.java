@@ -263,7 +263,18 @@ final class View {
     }
 
     static String animalCard(Animal a) {
-        return "<a class=\"card acard\" href=\"/animal?id=" + a.getID() + "\">" + cover(a, 104, 120)
+        return animalCard(a, null);
+    }
+
+    /*
+     * Vertical animal card. The whole card opens the animal (stretched link).
+     * When a poster is given, a separate "Posted by" link opens that poster's public profile.
+     */
+    static String animalCard(Animal a, User poster) {
+        String by = poster == null ? "" : "<a class=\"byline\" href=\"/user?id=" + poster.getID() + "\">"
+                + avatar(poster, "xs") + "<span>Posted by <b>" + esc(poster.getFullName()) + "</b></span></a>";
+        return "<article class=\"card acard\"><a class=\"stretch\" href=\"/animal?id=" + a.getID() + "\" aria-label=\"View "
+                + esc(a.getName()) + "\"></a>" + cover(a, 104, 120)
                 + "<div class=\"info\">"
                 + "<div class=\"row sb g8\"><div class=\"h3\">" + esc(a.getName()) + "</div>" + statusPill(a.getStatus()) + "</div>"
                 + "<div class=\"sm\">" + esc(a.getType()) + " · " + esc(a.getBreed()) + "</div>"
@@ -272,13 +283,18 @@ final class View {
                 + "<span class=\"tag " + (a.getListingType() == Animal.ListingType.ADOPTION ? "t-ad" : "t-re") + "\">" + esc(a.getListingType()) + "</span></div>"
                 + "<div class=\"f1\"></div>"
                 + "<div class=\"sm row g4\">" + icon(ICON_PIN).replace("class=\"ic\"", "class=\"ic ic16\"") + esc(a.getLocation()) + "</div>"
-                + "</div></a>";
+                + by
+                + "</div></article>";
     }
 
     static String avatar(User u, String size) {
-        String initials = initials(u);
-        if (u.hasProfilePicture() && u.getProfilePicturePath().startsWith("uploads/")) {
-            return "<img class=\"avimg av " + size + "\" src=\"" + esc(photoUrl(u.getProfilePicturePath())) + "\" alt=\"\">";
+        return avatarOf(u.getProfilePicturePath(), initials(u), size);
+    }
+
+    /* Round picture, or the initials when there is no picture. */
+    static String avatarOf(String picturePath, String initials, String size) {
+        if (picturePath != null && picturePath.startsWith("uploads/")) {
+            return "<img class=\"avimg av " + size + "\" src=\"" + esc(photoUrl(picturePath)) + "\" alt=\"\">";
         }
         return "<span class=\"av " + size + "\">" + esc(initials) + "</span>";
     }

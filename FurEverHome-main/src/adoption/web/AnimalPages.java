@@ -86,7 +86,7 @@ final class AnimalPages {
         }
         List<String> found = new ArrayList<>();
         for (Animal a : animals) {
-            found.add(View.animalCard(a));
+            found.add(View.animalCard(a, s.posterOf(a)));
         }
         b.append(View.cards(found));
         c.html(View.page(c, "Browse", "Browse animals", null, "browse", b.toString()));
@@ -106,16 +106,35 @@ final class AnimalPages {
         if (photos.isEmpty()) {
             b.append("<div class=\"ph-ph bigph\">").append(View.icon(View.ICON_PAW)).append("</div>");
         }
+        StringBuilder viewer = new StringBuilder();
         if (!photos.isEmpty()) {
-            b.append("<div class=\"heroimg\"><img class=\"cover\" src=\"").append(View.esc(View.photoUrl(photos.get(0))))
-                    .append("\" alt=\"").append(View.esc(a.getType())).append(" named ").append(View.esc(a.getName())).append("\"></div>");
+            // CSS-only viewer: each photo has an overlay (id=photo-N) that is shown by :target. No JavaScript.
+            b.append("<div class=\"heroimg\" id=\"gallery\"><a class=\"zoom\" href=\"#photo-0\" aria-label=\"Open larger photo\"><img class=\"cover\" src=\"")
+                    .append(View.esc(View.photoUrl(photos.get(0)))).append("\" alt=\"").append(View.esc(a.getType())).append(" named ")
+                    .append(View.esc(a.getName())).append("\"><span class=\"zoomhint\">Click to enlarge</span></a></div>");
             if (photos.size() > 1) {
                 b.append("<div class=\"thumbs\">");
-                for (String p : photos) {
-                    b.append("<a href=\"").append(View.esc(View.photoUrl(p))).append("\" target=\"_blank\"><img src=\"")
-                            .append(View.esc(View.photoUrl(p))).append("\" alt=\"Photo of ").append(View.esc(a.getName())).append("\"></a>");
+                for (int i = 0; i < photos.size(); i++) {
+                    b.append("<a href=\"#photo-").append(i).append("\" aria-label=\"Open photo ").append(i + 1).append("\"><img src=\"")
+                            .append(View.esc(View.photoUrl(photos.get(i)))).append("\" alt=\"Photo ").append(i + 1).append(" of ")
+                            .append(View.esc(a.getName())).append("\"></a>");
                 }
                 b.append("</div>");
+            }
+            for (int i = 0; i < photos.size(); i++) {
+                viewer.append("<div class=\"lb\" id=\"photo-").append(i).append("\" role=\"dialog\" aria-label=\"Photo ").append(i + 1)
+                        .append(" of ").append(photos.size()).append("\"><a class=\"lb-bg\" href=\"#gallery\" aria-label=\"Close photo\"></a>")
+                        .append("<img src=\"").append(View.esc(View.photoUrl(photos.get(i)))).append("\" alt=\"Photo ").append(i + 1).append(" of ")
+                        .append(View.esc(a.getName())).append("\">")
+                        .append("<a class=\"lb-x\" href=\"#gallery\" aria-label=\"Close photo\" title=\"Close\">&#10005;<span>Close</span></a>");
+                if (photos.size() > 1) {
+                    int prev = (i + photos.size() - 1) % photos.size();
+                    int next = (i + 1) % photos.size();
+                    viewer.append("<a class=\"lb-nav lb-prev\" href=\"#photo-").append(prev).append("\" aria-label=\"Previous photo\">&#8249;</a>")
+                            .append("<a class=\"lb-nav lb-next\" href=\"#photo-").append(next).append("\" aria-label=\"Next photo\">&#8250;</a>")
+                            .append("<span class=\"lb-count\">").append(i + 1).append(" / ").append(photos.size()).append("</span>");
+                }
+                viewer.append("</div>");
             }
         }
         b.append("</div><div class=\"col-stack\">");
@@ -138,8 +157,10 @@ final class AnimalPages {
                 .append(View.kv("Care requirements", a.getCareRequirements()))
                 .append("</div>");
 
-        b.append("<div class=\"card pad\"><div class=\"cap\" style=\"margin-bottom:6px\">Posted by</div>")
-                .append(View.kv("Name", profile.getPosterName()))
+        b.append("<div class=\"card pad poster\"><div class=\"cap\" style=\"margin-bottom:8px\">Posted by</div>")
+                .append("<a class=\"posterlink\" href=\"/user?id=").append(profile.getPosterID()).append("\">")
+                .append(View.avatarOf(profile.getPosterPicturePath(), profile.getPosterInitials(), "md"))
+                .append("<span><b>").append(View.esc(profile.getPosterName())).append("</b><small>View public profile</small></span></a>")
                 .append(View.kv("Mobile", profile.getPosterMobile()))
                 .append(View.kv("Email", profile.getPosterEmail())).append("</div>");
 
@@ -159,7 +180,7 @@ final class AnimalPages {
             }
             b.append(View.link("/guide?type=" + a.getType().name(), "Care guide for " + a.getType(), "btn-s")).append("</div>");
         }
-        b.append("</div></div>");
+        b.append("</div></div>").append(viewer);
         c.html(View.page(c, a.getName(), "Animal profile", mine ? "/listings" : "/browse", mine ? "listings" : "browse", b.toString()));
     }
 

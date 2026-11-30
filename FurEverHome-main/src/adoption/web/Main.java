@@ -24,6 +24,7 @@ public class Main {
         new AssessmentPages(services).register(app);
         new ApplicationPages(services).register(app);
         new GuidePages(services).register(app);
+        new ProfilePages(services, app).register();
 
         int port = 8080;
         HttpServer server = null;

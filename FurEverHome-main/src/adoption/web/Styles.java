@@ -7,7 +7,7 @@ final class Styles {
     static final String BASE = """
 :root{--bg:#FFFFFF;--ink:#252525;--muted:#6B7280;--line:#E9EAEC;--edge:rgba(107,114,128,.45);--blue:#2A5793;--peach:#FFBD59;--gray:#E9EAEC;--ok-t:#E3F3E7;--ok-ink:#1E6B3A;--pend-t:#FFF1D6;--pend-ink:#6B470A;--rev-t:#E3ECF8;--red:#A23A2A;--red-t:#F8E3DE;--red-ink:#86291C}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--bg)}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font-family:inherit;color:var(--ink)}
 .scr{position:relative;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;font-size:15px;line-height:1.45}
@@ -16,11 +16,11 @@ button,input,select,textarea{font-family:inherit;color:var(--ink)}
 .row{display:flex;align-items:center}.col{display:flex;flex-direction:column}
 .g4{gap:4px}.g6{gap:6px}.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.g20{gap:20px}.g24{gap:24px}
 .sb{justify-content:space-between}.jc{justify-content:center}.ae{align-items:flex-end}.as{align-items:flex-start}.f1{flex:1;min-width:0}.wrap{flex-wrap:wrap}.tc{text-align:center}.none{flex:none}
-.h1{font:700 28px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;margin:0}.h2{font:600 22px/1.25 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;margin:0}.h3{font:600 17px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;margin:0}.h4{font:600 15px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;margin:0}
+.h1{font:700 28px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;margin:0}.h2{font:600 22px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;margin:0}.h3{font:600 17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;margin:0}.h4{font:600 15px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;margin:0}
 .sm{font-size:13px;color:var(--muted)}.m{color:var(--muted)}.b{font-weight:600}.lbl{font-size:13px;font-weight:600;color:var(--ink)}
 .cap{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ic16{width:16px;height:16px}.ic20{width:20px;height:20px}
-.btn{height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 16px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;border:1.5px solid transparent;padding:0 24px;cursor:pointer;background:none;white-space:nowrap}
+.btn{height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 16px -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;border:1.5px solid transparent;padding:0 24px;cursor:pointer;background:none;white-space:nowrap}
 .btn-p{background:var(--blue);color:#fff}.btn-s{background:#fff;border-color:var(--blue);color:var(--blue)}.btn-g{color:var(--blue)}.btn-d{background:var(--red);color:#fff}.btn-ds{background:#fff;border-color:var(--red);color:var(--red)}
 .btn-off{background:var(--gray);color:var(--muted);cursor:default}
 .btn-sm{height:40px;font-size:14px;padding:0 18px;border-radius:20px}.btn-w{width:100%}
@@ -32,7 +32,7 @@ button,input,select,textarea{font-family:inherit;color:var(--ink)}
 .input.err{border-color:var(--red);background:#FFF8F6}
 .msg{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--red-ink);font-weight:500}
 .hint{font-size:13px;color:var(--muted)}
-.chip{height:40px;padding:0 16px;border-radius:20px;background:#fff;border:1.5px solid var(--edge);font:600 14px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.chip{height:40px;padding:0 16px;border-radius:20px;background:#fff;border:1.5px solid var(--edge);font:600 14px -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:10px;background:var(--gray);color:var(--ink);white-space:nowrap}
 .pill{height:26px;padding:0 10px;border-radius:13px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
@@ -45,12 +45,12 @@ button,input,select,textarea{font-family:inherit;color:var(--ink)}
 .acard{display:flex;gap:14px;padding:10px}
 .acard .ph{width:104px;height:120px;border-radius:14px}
 .ph-ph{background:var(--gray);color:var(--blue);display:flex;align-items:center;justify-content:center;flex:none}
-.av{width:44px;height:44px;border-radius:50%;background:var(--gray);color:var(--blue);font:700 15px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid var(--blue);flex:none}
+.av{width:44px;height:44px;border-radius:50%;background:var(--gray);color:var(--blue);font:700 15px -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid var(--blue);flex:none}
 .av.lg{width:88px;height:88px;font-size:30px}.av.sm{width:40px;height:40px;font-size:14px}
 .iconbtn{width:44px;height:44px;border-radius:22px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;flex:none;color:var(--ink)}
 .badge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:var(--peach);color:var(--ink);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .appbar{height:56px;display:flex;align-items:center;gap:8px;padding:0 16px;flex:none}
-.appbar .ttl{flex:1;font:600 18px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;text-align:center;margin:0}
+.appbar .ttl{flex:1;font:600 18px -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;text-align:center;margin:0}
 .appbar .sp{width:44px;flex:none}
 .prog{height:6px;border-radius:3px;background:var(--gray)}.prog i{display:block;height:100%;border-radius:3px;background:var(--blue)}
 .opt{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--edge);background:#fff;font-weight:500;cursor:pointer}
@@ -72,7 +72,7 @@ button,input,select,textarea{font-family:inherit;color:var(--ink)}
 .sw input:checked+span{background:var(--blue)}
 .sw input:checked+span::after{left:24px}
 .seg{display:flex;background:var(--gray);border-radius:22px;padding:4px}
-.seg a{flex:1;height:38px;border-radius:19px;display:flex;align-items:center;justify-content:center;font:600 14px -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Helvetica Neue',Arial,sans-serif;color:var(--muted)}
+.seg a{flex:1;height:38px;border-radius:19px;display:flex;align-items:center;justify-content:center;font:600 14px -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--muted)}
 .seg a.on{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(37,37,37,.12)}
 .kv{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
 .kv:last-child{border-bottom:0}.kv .k{color:var(--muted);font-size:14px}.kv .v{font-weight:600;text-align:right;font-size:14px}
@@ -139,7 +139,7 @@ body{background:#F6F7F9;font-size:15px;line-height:1.5}
 .site{min-height:100vh;display:flex;flex-direction:column}
 .top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .top .in{max-width:1240px;margin:0 auto;padding:0 32px;min-height:68px;display:flex;align-items:center;gap:24px}
-.logo{display:flex;align-items:center;gap:10px;font:700 20px -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;color:var(--blue);white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--blue);white-space:nowrap}
 .logo .mark{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center}
 .logo .mark .ic{width:20px;height:20px}
 .menu{display:flex;gap:2px;flex:1;flex-wrap:wrap}
@@ -152,7 +152,7 @@ body{background:#F6F7F9;font-size:15px;line-height:1.5}
 .who .btn-sm{height:38px}
 .page{width:100%;max-width:1240px;margin:0 auto;padding:30px 32px 64px;display:flex;flex-direction:column;gap:22px}
 .pagehead{display:flex;align-items:center;gap:14px}
-.pagehead h1{margin:0;font:700 32px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif}
+.pagehead h1{margin:0;font:700 32px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif}
 .main{display:flex;flex-direction:column;gap:22px;min-width:0}
 .flash{margin:0;padding:13px 18px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
@@ -199,7 +199,7 @@ select.input{padding-right:40px}
 /* login / register */
 .split{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .split .left{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;padding:64px 72px;color:#fff}
-.split .bigname{margin:0;font:700 46px/1.1 -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif}
+.split .bigname{margin:0;font:700 46px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif}
 .split .tagline{font-size:19px;opacity:.9}
 .split .points{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:16px;opacity:.92}
 .split .right{display:flex;align-items:center;justify-content:center;padding:48px 40px;background:#fff}
@@ -262,7 +262,7 @@ body{background:var(--warm)}
 /* landing hero */
 .hero2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;background:var(--peach-t);border-radius:24px;padding:48px 52px}
 .hero2 .eyebrow{display:inline-flex;align-self:flex-start;padding:5px 12px;border-radius:8px;background:#fff;color:var(--blue);font-weight:600;font-size:13px;border:1px solid var(--line)}
-.hero2 h1{margin:0;font:700 40px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;color:var(--ink)}
+.hero2 h1{margin:0;font:700 40px/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
 .hero2 h1 em{font-style:normal;color:var(--blue)}
 .hero2 p{margin:0;color:#4b5058;font-size:16px;max-width:520px}
 .hero2 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
@@ -277,13 +277,13 @@ body{background:var(--warm)}
 .hero2 .cap2 span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 .sec{display:flex;flex-direction:column;gap:14px}
 .sec .sech{display:flex;justify-content:space-between;align-items:baseline}
-.sec h2{margin:0;font:600 22px/1.25 -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif}
+.sec h2{margin:0;font:600 22px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .stepc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .stepc .num{width:34px;height:34px;border-radius:10px;background:var(--peach);color:var(--ink);font-weight:700;display:flex;align-items:center;justify-content:center}
 .stepc b{font-size:16px}.stepc span{font-size:14px;color:var(--muted)}
 .own{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;background:var(--blue);color:#fff;border-radius:20px;padding:32px 40px}
-.own h2{margin:0 0 6px;font:600 22px/1.25 -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;color:#fff}
+.own h2{margin:0 0 6px;font:600 22px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#fff}
 .own p{margin:0;opacity:.9;max-width:640px}
 /* login / register */
 .authbg{position:relative;min-height:100vh;background:#FFF3DD;overflow:hidden;display:flex;flex-direction:column;align-items:center}
@@ -332,7 +332,7 @@ body{background:var(--warm)}
 .authleft::after{content:'';position:absolute;right:34px;top:96px;width:46px;height:46px;background:rgba(255,255,255,.14);transform:rotate(45deg);border-radius:8px}
 .authleft>*{position:relative;z-index:1}
 .authleft .grow{flex:1;min-height:20px}
-.authleft h2{margin:0;font:700 32px/1.15 -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif}
+.authleft h2{margin:0;font:700 32px/1.15 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif}
 .authleft .tg{opacity:.92;font-size:15px}
 .authleft ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;opacity:.95}
 .authleft .btn{align-self:flex-start;background:transparent;color:#fff;border-color:#fff;min-width:190px;margin-bottom:56px}
@@ -347,7 +347,7 @@ body{background:var(--warm)}
 .confirm{max-width:480px;margin:36px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 32px;box-shadow:0 4px 14px rgba(37,37,37,.06);display:flex;flex-direction:column;gap:12px}
 .formcard{padding:30px 34px;max-width:980px;display:flex;flex-direction:column}
 .fsec{display:flex;flex-direction:column;gap:18px;padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line)}
-.fsec h3{margin:0;font:600 17px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;color:var(--blue)}
+.fsec h3{margin:0;font:600 17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--blue)}
 .formfoot{display:flex;gap:12px}
 .formfoot .btn{min-width:200px}
 .formfoot .btn-s{min-width:120px}
@@ -361,5 +361,53 @@ body{background:var(--warm)}
 @media (max-width:980px){.authsplit,.authsplit.wide{grid-template-columns:1fr}.authright{padding:32px 24px}.hero2{padding:28px}.hero2 .pic{height:360px}}
 """;
 
-    static final String CSS = String.join("", BASE, EXTRA);
+
+    static final String PROFILE = """
+/* ---- avatars ---- */
+.av.xs{width:26px;height:26px;font-size:10px}
+.av.md{width:52px;height:52px;font-size:18px}
+.av.xl{width:120px;height:120px;font-size:40px}
+.avimg.xs{border-width:1.5px}
+/* ---- clickable card: whole card opens the animal, byline opens the poster ---- */
+.acard{position:relative}
+.acard .stretch{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.acard .byline{position:relative;z-index:2;display:flex;align-items:center;gap:8px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.acard .byline b{color:var(--ink);font-weight:600}
+.acard .byline:hover b{color:var(--blue);text-decoration:underline}
+/* ---- poster card on Animal Details ---- */
+.posterlink{display:flex;align-items:center;gap:14px;padding:6px 0 12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.posterlink span{display:flex;flex-direction:column}
+.posterlink b{font-size:17px;font-weight:600}
+.posterlink small{color:var(--blue);font-size:13px;font-weight:500}
+.posterlink:hover b{color:var(--blue)}
+/* ---- profile header ---- */
+.profilehead{display:flex;gap:28px;padding:28px;align-items:flex-start;border-top:6px solid var(--peach)}
+.ph-main{display:flex;flex-direction:column;gap:10px;min-width:0;flex:1}
+.bio{margin:0;line-height:1.55;font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipx{display:inline-flex;gap:6px;align-items:center;padding:7px 14px;border-radius:999px;background:var(--rev-t);color:var(--blue);font-size:14px}
+.chipx b{font-weight:600}
+a.chipx:hover{background:var(--blue);color:#fff}
+.picrow{display:flex;gap:24px;align-items:center}
+.warn{padding:14px 16px;border-radius:14px;background:var(--peach-t);border:1px solid var(--peach);color:#5a3d06;font-size:14px;line-height:1.5;margin-bottom:12px}
+/* ---- CSS-only photo viewer (:target) ---- */
+.zoom{position:relative;display:block;cursor:zoom-in}
+.zoomhint{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(37,37,37,.7);color:#fff;font-size:13px}
+.thumbs a{flex:none;border-radius:12px;display:block}
+.thumbs a:hover img{outline:3px solid var(--peach)}
+.lb{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;background:rgba(10,12,16,.88);padding:56px 24px}
+.lb:target{display:flex}
+.lb-bg{position:absolute;inset:0;cursor:zoom-out}
+.lb img{position:relative;z-index:1;width:min(94vw,1200px);height:84vh;object-fit:contain;border-radius:14px;background:transparent}
+.lb-x{position:absolute;z-index:3;top:18px;right:22px;display:flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 16px;border-radius:999px;background:#fff;color:#252525;font-size:20px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.lb-x span{font-size:15px;font-weight:600}
+.lb-x:hover{background:var(--peach)}
+.lb-nav{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);color:#252525;display:flex;align-items:center;justify-content:center;font-size:34px;line-height:1;padding-bottom:4px}
+.lb-nav:hover{background:var(--peach)}
+.lb-prev{left:20px}.lb-next{right:20px}
+.lb-count{position:absolute;z-index:3;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;background:rgba(255,255,255,.18);padding:5px 14px;border-radius:999px}
+@media(max-width:720px){.profilehead{flex-direction:column;padding:20px}.picrow{flex-direction:column;align-items:flex-start}.lb-x span{display:none}.lb-x{padding:0;width:46px;justify-content:center}}
+""";
+
+    static final String CSS = String.join("", BASE, EXTRA, PROFILE);
 }

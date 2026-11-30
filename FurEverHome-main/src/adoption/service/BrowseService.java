@@ -42,4 +42,16 @@ public class BrowseService {
 
         return new AnimalProfile(animal, poster);
     }
+
+    /* Listings shown on a public profile: the same ones Browse shows (Available only). */
+    public List<Animal> getPublicListingsOf(int posterID) throws AdoptionException {
+        List<Animal> result = new ArrayList<>();
+        for (Animal animal : animalRepository.findByPosterID(posterID)) {
+            if (animal.getStatus() == AdoptionStatus.AVAILABLE) {
+                result.add(animal);
+            }
+        }
+        result.sort(Comparator.comparingInt(Animal::getID).reversed());
+        return result;
+    }
 }

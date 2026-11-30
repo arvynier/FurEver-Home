@@ -31,4 +31,13 @@ final class Services {
                     animals,
                     users);
     final CareGuideService guides = new CareGuideService();
+
+    /* The poster of a listing, or null if the account cannot be found (used for the "Posted by" link on cards). */
+    adoption.model.User posterOf(adoption.model.Animal animal) {
+        try {
+            return users.findByID(animal.getPosterID()).orElse(null);
+        } catch (adoption.exception.AdoptionException e) {
+            return null;
+        }
+    }
 }

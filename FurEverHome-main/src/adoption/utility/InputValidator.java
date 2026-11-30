@@ -144,4 +144,35 @@ public final class InputValidator {
         }
         return false;
     }
+
+    // ---- Public profile (added for the bio / public profile feature) ----
+
+    public static final int BIO_MAX_LENGTH = 300;
+
+    public static void validateBio(String value) throws ValidationException {
+        if (value != null && value.trim().length() > BIO_MAX_LENGTH) {
+            throw new ValidationException("Bio must be " + BIO_MAX_LENGTH + " characters or fewer.");
+        }
+    }
+
+    /* Optional. Returns the handle without a leading @. Letters, numbers, dots, underscores only. */
+    public static String validateHandle(String value, String networkName) throws ValidationException {
+        if (value == null || value.isBlank()) {
+            return "";
+        }
+        String handle = value.trim();
+        if (handle.startsWith("@")) {
+            handle = handle.substring(1);
+        }
+        if (!handle.matches("[A-Za-z0-9._]{1,50}")) {
+            throw new ValidationException(networkName + " handle may only use letters, numbers, dots and underscores (max 50).");
+        }
+        return handle;
+    }
+
+    public static void validatePublicLocation(String value) throws ValidationException {
+        if (value != null && value.trim().length() > 60) {
+            throw new ValidationException("Public location must be 60 characters or fewer (city or municipality only).");
+        }
+    }
 }
