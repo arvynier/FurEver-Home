@@ -1,2 +1,3 @@
 ID,animalID,applicantID,assessmentID,assessmentScore,readinessResult,status,reasonForAdopting,livingArrangement,primaryCaregiver,existingPets,homeVisitAgreed,messageToPoster,submittedAt
-1,1,2,2,85,Highly Ready,PENDING,I want to have a pet.,Condo,Me,None,true,Do you have any other communication apps where I can message you?,2026-11-27T10:10:43
+1,1,2,2,85,Highly Ready,REJECTED,I want to have a pet.,Condo,Me,None,true,Do you have any other communication apps where I can message you?,2026-11-27T10:10:43
+2,2,1,1,85,Highly Ready,PENDING,want to have a dog,at home,my parents,cat,false,does it have any history of giving birth?,2026-11-30T17:42:23
