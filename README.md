@@ -172,7 +172,38 @@ java -cp out adoption.web.Main
 <img width="1876" height="911" alt="Screenshot 2026-12-04 230514" src="https://github.com/user-attachments/assets/50f29405-9a0d-459b-bece-427523d804af" />
 
 
-
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Known+Limitations" />
+</h2>
+ 
+- Data is stored in CSV files, not in a database, so it is meant for a small number of users and one running server.
+- There is no in-app messaging; adopters and animal posters use the contact details shown in the system.
+- There are no notifications or email messages; users check the application status inside the website.
+- Photos must be JPG or PNG (maximum 50 MB).
+- The Light/Dark theme is saved in the browser, so it is not shared between devices.
+- Tested mainly on Chromium-based browsers; Safari and Firefox are not fully tested.
+- The system has no admin account for moderating listings or users.
+ 
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Future+Improvements" />
+</h2>
+ 
+- Move the data from CSV files to a database such as MySQL.
+- Add in-app messaging and notifications (for example, a live update when an application is approved or rejected).
+- Add password reset and email verification.
+- Add an admin dashboard to manage users and listings.
+- Support more kinds of animals, with their own assessments and care guides.
+- Add reviews or follow-up reports after an adoption.
+- Deploy the system online.
+ 
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Project+Contributors" />
+</h2>
+ 
+- **Pauline Bernadette Diaz**
+- **Charles Panaligan**
+- **Minerva Rabi**
+ 
 
 
 
