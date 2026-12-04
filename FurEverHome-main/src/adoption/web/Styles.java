@@ -82,7 +82,8 @@ p{margin:0}
 .banner p{margin-top:6px;color:rgba(255,255,255,.82);font-size:17px;max-width:560px}
 .page{flex:1;width:100%}
 .main{max-width:1200px;margin:0 auto;padding:0 28px 64px;display:flex;flex-direction:column;gap:24px}
-.flash{max-width:1144px;margin:-14px auto 20px;width:calc(100% - 56px);padding:14px 20px;border-radius:16px;background:var(--ok-l);color:var(--ok);font-weight:500;cursor:pointer;border:1px solid var(--ok-b)}
+.flash{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:60;width:min(640px,calc(100% - 32px));margin:0;padding:14px 20px;border-radius:16px;background:var(--ok-l);color:var(--ok);font-weight:500;cursor:pointer;border:1px solid var(--ok-b);box-shadow:0 12px 32px rgba(20,30,50,.20);animation:flashout .5s ease 7s forwards}
+@keyframes flashout{to{opacity:0;visibility:hidden}}
 .flash.bad{background:var(--red-l);color:var(--red);border-color:var(--red-b)}
 .page>.flash:first-child{margin-top:20px}
 /* ---------- cards / generic ---------- */
@@ -312,7 +313,7 @@ body.lb-lock{overflow:hidden}
 .authright form{display:flex;flex-direction:column;gap:20px}
 .authright form>.btn{height:54px;margin-top:6px;font-size:16px}
 .authright .alt{text-align:center;font-size:15px;color:var(--muted)}
-.authright .flash{width:auto;margin:0 0 4px}
+.authright .flash{position:static;transform:none;width:auto;margin:0 0 4px;box-shadow:none;animation:none}
 .authright .fgrid{gap:18px}
 .authright .input{height:54px;font-size:15.5px}
 .listfilter{padding:22px 24px;display:grid;grid-template-columns:2fr 1.3fr 1fr auto;gap:18px 20px;align-items:end;margin-bottom:6px}
@@ -457,6 +458,8 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
 .main>.acard{max-width:380px;margin:0 0 18px}
 @media(max-width:620px){.top .in{gap:8px}.top .logo{font-size:17px;gap:6px}.logo .mark{width:40px;height:34px}.who-menu summary{padding:4px}.who-menu summary>svg{display:none}.js .burger{width:40px;height:40px}.who .btn{padding:0 12px;height:38px;font-size:14px}}
 @media(max-width:370px){.top .logo{font-size:0;gap:0}.who .themebtn{width:48px}:root[data-theme="dark"] .themebtn .tk{transform:translateX(16px)}.themebtn .ts{left:6px}.themebtn .tm{right:6px}}
+
+@media(max-width:620px){.flash{top:68px}}
 """;
 
     private static final String LOGO = """
