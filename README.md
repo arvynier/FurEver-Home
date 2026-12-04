@@ -24,7 +24,7 @@
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Problem+Objectives" />
 </h2>
-General Objective
+<p>General Objectives </p>
 
 To develop a Java-based application that will promote responsible animal adoption/rehoming by assessing the adopter's capability and readiness to adopt an animal, and informing them of the long-term cost and commitment of caring for the animal they want to adopt.
 
