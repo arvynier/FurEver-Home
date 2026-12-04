@@ -88,14 +88,17 @@ final class AssessmentPages {
     /* Scores of the four categories, the total and the readiness result. */
     static String result(AdoptionAssessment a) {
         int max = AdoptionAssessment.MAX_CATEGORY_SCORE;
-        StringBuilder b = new StringBuilder("<div class=\"card pad20 col g16\"><div class=\"cap\">Your latest result</div>");
-        b.append("<div class=\"row sb\"><div class=\"h1\">").append(a.getTotalScore()).append("/").append(AdoptionAssessment.MAX_SCORE)
+        int pct = AdoptionAssessment.MAX_SCORE <= 0 ? 0 : a.getTotalScore() * 100 / AdoptionAssessment.MAX_SCORE;
+        StringBuilder b = new StringBuilder("<div class=\"card pad20 col g16\"><div class=\"cap\">Your latest result</div><div class=\"resultcard\">");
+        b.append("<div class=\"ring\" style=\"--p:").append(pct).append("\"><i><b>").append(a.getTotalScore()).append("</b><span>/")
+                .append(AdoptionAssessment.MAX_SCORE).append("</span></i></div><div class=\"bars\">");
+        b.append("<div class=\"row g12 wrap\"><div class=\"h1\">").append(a.getTotalScore()).append("/").append(AdoptionAssessment.MAX_SCORE)
                 .append("</div><span class=\"pill p-ok\">").append(View.esc(a.getReadinessResult())).append("</span></div>");
         b.append(score("Financial Capacity", a.getFinancialScore(), max));
         b.append(score("Time Commitment", a.getTimeScore(), max));
         b.append(score("Living Environment", a.getLivingEnvironmentScore(), max));
         b.append(score("Care Experience", a.getCareExperienceScore(), max));
-        b.append("<div class=\"sm\">").append(String.format("%.1f", a.getPercentage())).append("% overall</div></div>");
+        b.append("<div class=\"sm\">").append(String.format("%.1f", a.getPercentage())).append("% overall</div></div></div></div>");
         return b.toString();
     }
 
@@ -110,8 +113,8 @@ final class AssessmentPages {
                 .append("1 = Strongly disagree, 3 = Neutral, 5 = Strongly agree.</span></div>");
         b.append("<form method=\"post\" action=\"/assessment\" class=\"col g16\">").append(View.csrf(c));
         for (int cat = 0; cat < CATEGORIES.length; cat++) {
-            b.append("<div class=\"card pad20 col g16\"><h2 class=\"h3\">").append(cat + 1).append(". ")
-                    .append(View.esc(CATEGORIES[cat][0])).append("</h2>");
+            b.append("<div class=\"card qcard\"><div class=\"qh\"><span class=\"qn\">").append(cat + 1).append("</span><h2>")
+                    .append(View.esc(CATEGORIES[cat][0])).append("</h2></div><div class=\"qb\">");
             for (int q = 0; q < QUESTIONS[cat].length; q++) {
                 String name = "q_" + CATEGORIES[cat][1] + (q + 1);
                 b.append("<div class=\"q\"><div class=\"qt\">").append(q + 1).append(". ").append(View.esc(QUESTIONS[cat][q])).append("</div><div class=\"scale\">");
@@ -119,9 +122,9 @@ final class AssessmentPages {
                     b.append("<label class=\"rc\" title=\"").append(SCALE[n - 1]).append("\"><input type=\"radio\" name=\"").append(name)
                             .append("\" value=\"").append(n).append("\"").append(n == 1 ? " required" : "").append(">").append(n).append("</label>");
                 }
-                b.append("</div></div>");
+                b.append("</div><div class=\"legend\"><span>Strongly disagree</span><span>Neutral</span><span>Strongly agree</span></div></div>");
             }
-            b.append("</div>");
+            b.append("</div></div>");
         }
         b.append(View.button("See my result", "btn-p btn-w")).append("</form>");
         return b.toString();

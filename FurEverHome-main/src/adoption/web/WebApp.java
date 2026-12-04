@@ -52,6 +52,25 @@ final class WebApp implements HttpHandler {
         }
     }
 
+    /* Front-end scripts (static/js). Only these exact file names are served, never a path from the request. */
+    private static final Set<String> SCRIPTS = Set.of("main.js", "photo-viewer.js", "animal-filters.js",
+            "image-preview.js", "form-validation.js", "navigation.js", "theme.js");
+    private static final String[] SCRIPT_FOLDERS = {"FurEverHome-main/static/js", "static/js", "../static/js", "../FurEverHome-main/static/js"};
+
+    private void serveScript(Ctx c) throws Exception {
+        String name = c.path.substring("/js/".length());
+        if (SCRIPTS.contains(name)) {
+            for (String folder : SCRIPT_FOLDERS) {
+                java.nio.file.Path file = java.nio.file.Path.of(folder, name);
+                if (java.nio.file.Files.isRegularFile(file)) {
+                    c.file(file, "application/javascript; charset=utf-8");
+                    return;
+                }
+            }
+        }
+        fail(c, 404, "Page not found", "We could not find that file.");
+    }
+
     private void dispatch(Ctx c) throws Exception {
         if (c.path.equals("/css/furever.css")) {
             c.text(200, "text/css; charset=utf-8", Styles.CSS);
@@ -59,6 +78,10 @@ final class WebApp implements HttpHandler {
         }
         if (c.path.equals("/photo")) {
             servePhoto(c);
+            return;
+        }
+        if (c.path.startsWith("/js/")) {
+            serveScript(c);
             return;
         }
 

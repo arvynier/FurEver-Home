@@ -28,7 +28,7 @@ final class ProfilePages {
         boolean own = id == c.user().getID();
 
         StringBuilder b = new StringBuilder();
-        b.append("<div class=\"profilehead card\"><div class=\"ph-av\">")
+        b.append("<div class=\"pcover\"><div class=\"cv\"></div><div class=\"pb\"><div>")
                 .append(View.avatarOf(p.getPicturePath(), p.getInitials(), "xl")).append("</div><div class=\"ph-main\">")
                 .append("<h2 class=\"h2\">").append(View.esc(p.getDisplayName())).append("</h2>");
         if (p.hasLocation()) {
@@ -62,13 +62,13 @@ final class ProfilePages {
                     .append(View.link("/profile", "Back to my profile", "btn-s btn-sm")).append("</div>")
                     .append("<div class=\"hint\">This is how other users see your profile.</div>");
         }
-        b.append("</div></div>");
+        b.append("</div></div></div>");
 
         List<Animal> listings = s.browse.getPublicListingsOf(id);
-        b.append("<section class=\"sec\"><div class=\"sech\"><h2>Animals posted by ").append(View.esc(p.getDisplayName()))
-                .append("</h2></div>");
+        b.append("<section class=\"sec\"><div class=\"sech\"><div><span class=\"kicker\">Listings</span><h2>Animals posted by ").append(View.esc(p.getDisplayName()))
+                .append("</h2></div></div>");
         if (listings.isEmpty()) {
-            b.append("<p class=\"m\">No animals are available from this user right now.</p>");
+            b.append(View.empty(View.ICON_PAW, "No animals available", "This user has no animals listed for adoption right now.", null));
         } else {
             List<String> cards = new ArrayList<>();
             for (Animal a : listings) {

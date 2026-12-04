@@ -59,46 +59,57 @@ final class AuthPages {
                 ? "What would you like to do today?"
                 : "Find a pet to adopt, or help one find a new home. "
                 + "Every adopter takes a short readiness assessment first, so each animal goes to a prepared family.";
-        b.append("<section class=\"hero2\"><div class=\"col g16\"><span class=\"eyebrow\">Responsible Pet Adoption and Rehoming</span>")
+        long dogs = latest.stream().filter(x -> x.getType().name().equals("DOG")).count();
+        long cats = latest.stream().filter(x -> x.getType().name().equals("CAT")).count();
+        b.append("<section class=\"hero\"><div class=\"in\"><div class=\"col g16\"><span class=\"eyebrow\">Responsible Pet Adoption and Rehoming</span>")
                 .append("<h1>").append(headline).append("</h1><p>").append(intro).append("</p>")
                 .append("<div class=\"ctas\">").append(View.link("/browse", "Browse animals", "btn-p"))
                 .append(View.link("/listings/new", "Post an animal", "btn-s")).append("</div>")
-                .append("<div class=\"stat\"><div><b>").append(latest.size()).append("</b><span>animals available now</span></div></div></div>")
-                .append("<div class=\"pic\">");
+                .append("<div class=\"herostats\"><div><b>").append(latest.size()).append("</b><span>animals available now</span></div>")
+                .append("<div><b>").append(dogs).append("</b><span>dogs</span></div><div><b>").append(cats).append("</b><span>cats</span></div></div></div>")
+                .append("<div class=\"herovis\"><div class=\"ring\"></div><div class=\"blob\"></div><div class=\"photo\">");
         if (featured != null) {
-            b.append("<div class=\"frame\"><img src=\"").append(View.esc(View.photoUrl(featured.getPhotos().get(0)))).append("\" alt=\"")
-                    .append(View.esc(featured.getType())).append(" named ").append(View.esc(featured.getName())).append("\"></div>")
-                    .append("<div class=\"badge2\">").append(View.esc(featured.getListingType())).append("</div>")
-                    .append("<div class=\"cap2\"><span class=\"ok\">").append(View.icon(View.ICON_CHECK)).append("</span><div>")
-                    .append(View.esc(featured.getName())).append("<span>").append(View.esc(featured.getBreed()))
-                    .append(" · ").append(View.esc(featured.getStatus())).append("</span></div></div>");
+            b.append("<img src=\"").append(View.esc(View.photoUrl(featured.getPhotos().get(0)))).append("\" alt=\"")
+                    .append(View.esc(featured.getType())).append(" named ").append(View.esc(featured.getName())).append("\">");
         } else {
-            b.append("<div class=\"frame\">").append(View.icon(View.ICON_PAW)).append("</div>");
+            b.append(View.icon(View.ICON_PAW));
         }
-        b.append("</div></section>");
-
-        if (in) {
-            b.append("<section class=\"sec\"><div class=\"qgrid\">")
-                    .append(tile("/browse", View.ICON_SEARCH, "Browse animals", "Find a pet"))
-                    .append(tile("/listings/new", View.ICON_PLUS, "Post an animal", "Rehome or list"))
-                    .append(tile("/listings", View.ICON_LIST, "My listings", "Manage your animals"))
-                    .append(tile("/assessment", View.ICON_CHECK, "Readiness test", "Before you apply"))
-                    .append(tile("/applications", View.ICON_DOC, "Applications", "Track and review"))
-                    .append(tile("/guide", View.ICON_BOOK, "Care and costs", "Be prepared"))
-                    .append("</div></section>");
+        b.append("</div>");
+        if (featured != null) {
+            b.append("<div class=\"floatcard a\"><span class=\"ok\">").append(View.icon(View.ICON_CHECK)).append("</span><div>")
+                    .append(View.esc(featured.getName())).append("<small>").append(View.esc(featured.getBreed()))
+                    .append(" · ").append(View.esc(featured.getListingType())).append("</small></div></div>");
         }
+        b.append("<div class=\"floatcard b\"><span class=\"ok\">").append(View.icon(View.ICON_PAW)).append("</span><div>Every adopter is reviewed<small>by the animal's poster</small></div></div>")
+                .append("</div></div></section><!--main-->");
 
-        b.append("<section class=\"sec\"><div class=\"sech\"><h2>Newly posted</h2><a class=\"link\" href=\"/browse\">See all</a></div>");
+        b.append("<div class=\"cats\">")
+                .append(cat("/browse?type=DOG", "Dogs", "Loyal companions"))
+                .append(cat("/browse?type=CAT", "Cats", "Calm housemates"))
+                .append(cat("/browse?listing=ADOPTION", "Adoption", "Ready for a new home"))
+                .append(cat("/browse?listing=REHOMING", "Rehoming", "Owners who need help"))
+                .append("</div>");
+
+        b.append("<div class=\"quick\">")
+                .append(quick("/listings/new", View.ICON_PLUS, "Post an animal"))
+                .append(quick("/listings", View.ICON_LIST, "My listings"))
+                .append(quick("/assessment", View.ICON_CHECK, "Readiness assessment"))
+                .append(quick("/applications", View.ICON_DOC, "Applications"))
+                .append(quick("/guide", View.ICON_BOOK, "Care and costs")).append("</div>");
+
+        b.append("<section class=\"sec\"><div class=\"sech\"><div><span class=\"kicker\">Newly posted</span><h2>Meet animals looking for a home</h2></div>")
+                .append("<a class=\"link\" href=\"/browse\">See all animals</a></div>");
         if (latest.isEmpty()) {
-            b.append("<p class=\"m\">No animals are available right now.</p>");
+            b.append(View.empty(View.ICON_PAW, "No animals yet", "No animals are available right now. Check back soon, or post one yourself.",
+                    View.link("/listings/new", "Post an animal", "btn-p")));
         }
         List<String> latestCards = new java.util.ArrayList<>();
-        for (int i = 0; i < Math.min(6, latest.size()); i++) {
+        for (int i = 0; i < Math.min(5, latest.size()); i++) {
             latestCards.add(View.animalCard(latest.get(i), s.posterOf(latest.get(i))));
         }
-        b.append(View.cards(latestCards)).append("</section>");
+        b.append(latest.size() >= 5 ? "<div class=\"bento\">" + String.join("", latestCards) + "</div>" : View.cards(latestCards)).append("</section>");
 
-        b.append("<section class=\"sec\"><div class=\"sech\"><h2>How adoption works</h2></div><div class=\"steps\">")
+        b.append("<section class=\"sec\"><div class=\"sech\"><div><span class=\"kicker\">Simple and responsible</span><h2>How adoption works</h2></div></div><div class=\"timeline\">")
                 .append(step("1", "Browse animals", "Find an animal that fits your home."))
                 .append(step("2", "Take the readiness assessment", "A short questionnaire before you apply."))
                 .append(step("3", "Apply", "Submit your application with your assessment result."))
@@ -114,7 +125,16 @@ final class AuthPages {
     }
 
     private String step(String n, String title, String text) {
-        return "<div class=\"stepc\"><span class=\"num\">" + n + "</span><b>" + title + "</b><span>" + text + "</span></div>";
+        return "<div class=\"tstep\"><span class=\"num\">" + n + "</span><b>" + title + "</b><span>" + text + "</span></div>";
+    }
+
+    private String cat(String href, String title, String sub) {
+        return "<a class=\"cat\" href=\"" + href + "\"><span class=\"ci\">" + View.icon(View.ICON_PAW) + "</span><span><b>" + title
+                + "</b><span>" + sub + "</span></span></a>";
+    }
+
+    private String quick(String href, String icon, String label) {
+        return "<a href=\"" + href + "\"><span class=\"ci\">" + View.icon(icon) + "</span>" + label + "</a>";
     }
 
     private String tile(String href, String icon, String title, String sub) {
@@ -125,7 +145,7 @@ final class AuthPages {
 
     private String loginPage(Ctx c, String email) {
         String sheet = "<h2 class=\"h2\">Log in</h2>"
-                + "<form method=\"post\" action=\"/login\" class=\"col g16\">" + View.csrf(c)
+                + "<form method=\"post\" action=\"/login\" class=\"col g16\" data-validate>" + View.csrf(c)
                 + View.input("email", "Email address", "email", email, null, true)
                 + View.input("password", "Password", "password", "", null, true)
                 + View.button("Log in", "btn-p btn-w") + "</form>"
@@ -153,7 +173,7 @@ final class AuthPages {
 
     private String registerPage(Ctx c, Map<String, String> v) {
         String sheet = "<h2 class=\"h2\">Create an account</h2>"
-                + "<form method=\"post\" action=\"/register\" enctype=\"multipart/form-data\" class=\"fgrid\">" + View.csrf(c)
+                + "<form method=\"post\" action=\"/register\" enctype=\"multipart/form-data\" class=\"fgrid\" data-validate>" + View.csrf(c)
                 + "<div class=\"grid2\">" + View.input("firstName", "First name", "text", View.val(v, "firstName"), null, true)
                 + View.input("lastName", "Last name", "text", View.val(v, "lastName"), null, true) + "</div>"
                 + View.input("email", "Email address", "email", View.val(v, "email"), null, true)
@@ -164,7 +184,8 @@ final class AuthPages {
                 + View.input("address", "Address", "text", View.val(v, "address"), null, true)
                 + "<div class=\"field\"><label class=\"lbl\" for=\"picture\">Profile picture <span class=\"m\" style=\"font-weight:400\">(optional)</span></label>"
                 + "<input class=\"input\" id=\"picture\" name=\"picture\" type=\"file\" accept=\".jpg,.jpeg,.png"
-                + "\"><div class=\"hint\">JPG or PNG.</div></div>"
+                + "\" data-preview=\"regprev\"><div class=\"hint\">JPG or PNG.</div><div class=\"fv-msg\" id=\"regprev-msg\" hidden></div>"
+                + "<div class=\"prevbox\" id=\"regprev\"></div></div>"
                 + View.button("Create account", "btn-p btn-w") + "</form>"
                 + "<p class=\"tc m\">Already have an account? <a class=\"link\" href=\"/login\">Log in</a></p>";
         return View.heroPage(c, "Register", "Join FurEver Home", sheet);
@@ -221,7 +242,7 @@ final class AuthPages {
     private String profilePage(Ctx c) {
         User u = c.user();
         StringBuilder b = new StringBuilder();
-        b.append("<div class=\"profilehead card\"><div class=\"ph-av\">").append(View.avatar(u, "xl")).append("</div><div class=\"ph-main\">")
+        b.append("<div class=\"pcover\"><div class=\"cv\"></div><div class=\"pb\"><div>").append(View.avatar(u, "xl")).append("</div><div class=\"ph-main\">")
                 .append("<h2 class=\"h2\">").append(View.esc(u.getFullName())).append("</h2>")
                 .append("<div class=\"m\">").append(View.esc(u.getEmail())).append("</div>");
         if (!u.getBio().isBlank()) {
@@ -230,15 +251,14 @@ final class AuthPages {
             b.append("<p class=\"bio m\">You have not written a bio yet. Tell adopters a little about yourself.</p>");
         }
         b.append("<div class=\"btnrow\">").append(View.link("/profile/edit", "Edit profile", "btn-p btn-sm"))
-                .append(View.link("/user?id=" + u.getID(), "See my public profile", "btn-s btn-sm")).append("</div></div></div>");
+                .append(View.link("/user?id=" + u.getID(), "See my public profile", "btn-s btn-sm")).append("</div></div></div></div>");
 
-        b.append("<div class=\"cols2\"><div class=\"col-stack\">");
+        b.append("<div class=\"infogrid\">");
         b.append("<div class=\"card pad20\"><h2 class=\"h3\" style=\"margin-bottom:8px\">Private details</h2>")
                 .append("<div class=\"hint\" style=\"margin-bottom:6px\">Only you can see these on this page.</div>")
                 .append(View.kv("Age", String.valueOf(u.getAge())))
                 .append(View.kv("Mobile", u.getMobileNumber()))
                 .append(View.kv("Address", u.getAddress())).append("</div>");
-        b.append("</div><div class=\"col-stack\">");
         b.append("<div class=\"card pad20\"><h2 class=\"h3\" style=\"margin-bottom:8px\">What others can see</h2>")
                 .append(View.kv("Display name", u.getFullName()))
                 .append(View.kv("Bio", u.getBio().isBlank() ? "Not set" : "Shown"))
@@ -248,9 +268,10 @@ final class AuthPages {
                 .append(View.kv("Mobile number", u.isShowMobile() ? "Visible on public profile" : "Hidden"))
                 .append("</div>");
         b.append("<div class=\"qgrid\">").append(tile("/listings", View.ICON_LIST, "My listings", "Your animals"))
+                .append(tile("/applications", View.ICON_DOC, "My applications", "Track and review"))
                 .append(tile("/assessment", View.ICON_CHECK, "Readiness test", "Your score"))
                 .append(tile("/guide", View.ICON_BOOK, "Care and costs", "Guide")).append("</div>");
-        b.append("</div></div>");
+        b.append("</div>");
         return View.page(c, "My profile", "My profile", null, "profile", b.toString());
     }
 
@@ -270,17 +291,19 @@ final class AuthPages {
         boolean showMobile = editing ? v.containsKey("showMobile") : u.isShowMobile();
 
         StringBuilder b = new StringBuilder();
-        b.append("<form class=\"formcard\" method=\"post\" action=\"/profile\" enctype=\"multipart/form-data\">").append(View.csrf(c));
+        b.append("<form class=\"card formcard\" method=\"post\" action=\"/profile\" enctype=\"multipart/form-data\" data-validate>").append(View.csrf(c));
 
-        b.append("<section class=\"fsec\"><h2>Profile picture</h2><div class=\"picrow\">").append(View.avatar(u, "xl"))
-                .append("<div class=\"col g8\"><div class=\"field\"><label class=\"lbl\" for=\"picture\">Upload or change picture <span class=\"m\" style=\"font-weight:400\">(optional, JPG or PNG)</span></label>")
-                .append("<input class=\"input\" id=\"picture\" name=\"picture\" type=\"file\" accept=\".jpg,.jpeg,.png\"></div>");
+        b.append("<section class=\"fsec\"><div class=\"fhead\"><span class=\"fnum\">1</span><h2>Profile picture</h2><p>Shown on your profile and on your listings.</p></div>")
+                .append("<div class=\"fbody\"><div class=\"picrow\"><div class=\"prevbox\" id=\"avprev\">").append(View.avatar(u, "xl"))
+                .append("</div><div class=\"col g8\"><div class=\"field\"><label class=\"lbl\" for=\"picture\">Upload or change picture <span class=\"m\" style=\"font-weight:400\">(optional, JPG or PNG)</span></label>")
+                .append("<input class=\"input\" id=\"picture\" name=\"picture\" type=\"file\" accept=\".jpg,.jpeg,.png\" data-preview=\"avprev\">")
+                .append("<div class=\"fv-msg\" id=\"avprev-msg\" hidden></div></div>");
         if (u.hasProfilePicture()) {
             b.append(View.checkbox("removePicture", "Remove my current picture", false));
         }
-        b.append("</div></div></section>");
+        b.append("</div></div></div></section>");
 
-        b.append("<section class=\"fsec\"><h2>Account details</h2><div class=\"hint\">Your name is your display name. The email and password cannot be changed.</div><div class=\"fgrid\">")
+        b.append("<section class=\"fsec\"><div class=\"fhead\"><span class=\"fnum\">2</span><h2>Account details</h2><p>Your name is your display name. The email and password cannot be changed.</p></div><div class=\"fbody\">")
                 .append("<div class=\"grid2\">").append(View.input("firstName", "First name", "text", first, null, true))
                 .append(View.input("lastName", "Last name", "text", last, null, true)).append("</div>")
                 .append(View.input("mobile", "Mobile number", "text", mobile, null, true))
@@ -288,19 +311,20 @@ final class AuthPages {
                 .append(View.input("address", "Address", "text", address, "Private. Never shown on your public profile.", true))
                 .append("</div></section>");
 
-        b.append("<section class=\"fsec\"><h2>Public profile</h2><div class=\"hint\">Other logged-in users can see this part on your public profile.</div><div class=\"fgrid\">")
-                .append(View.textarea("bio", "Bio", bio, "Up to 300 characters. Tell adopters about yourself and your experience with animals.", false))
+        b.append("<section class=\"fsec\"><div class=\"fhead\"><span class=\"fnum\">3</span><h2>Public profile</h2><p>Other logged-in users can see this part on your public profile.</p></div><div class=\"fbody\">")
+                .append(View.textarea("bio", "Bio", bio, "Up to 300 characters. Tell adopters about yourself and your experience with animals.", false)
+                        .replace("<textarea ", "<textarea data-maxlength=\"300\" "))
                 .append("<div class=\"grid2\">").append(View.input("instagram", "Instagram handle", "text", instagram, "Example: furever.home", false))
                 .append(View.input("facebook", "Facebook handle", "text", facebook, "Example: juan.delacruz", false)).append("</div>")
                 .append(View.input("publicLocation", "Public location", "text", location, "City or municipality only, for example Lipa City. This is separate from your private address.", false))
                 .append(View.checkbox("showLocation", "Show this public location on my public profile", showLocation))
                 .append("</div></section>");
 
-        b.append("<section class=\"fsec\"><h2>Mobile number privacy</h2>")
+        b.append("<section class=\"fsec\"><div class=\"fhead\"><span class=\"fnum\">4</span><h2>Mobile number privacy</h2><p>You decide whether your number appears on your public profile.</p></div><div class=\"fbody\">")
                 .append("<div class=\"warn\"><b>Privacy warning.</b> If you turn this on, your mobile number will be visible to every logged-in user who opens your public profile. ")
                 .append("It stays hidden unless you choose to show it. This does not change what your animal listings already show.</div>")
                 .append(View.checkbox("showMobile", "Show my mobile number on my public profile", showMobile))
-                .append("</section>");
+                .append("</div></section>");
 
         b.append("<div class=\"formfoot\">").append(View.button("Save changes", "btn-p"))
                 .append(View.link("/profile", "Cancel", "btn-s")).append("</div></form>");

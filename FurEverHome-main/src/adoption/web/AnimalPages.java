@@ -70,25 +70,27 @@ final class AnimalPages {
         listings.addAll(View.enumOptions(ListingType.values()));
 
         StringBuilder b = new StringBuilder();
-        b.append("<form class=\"card pad20 filterbar\" method=\"get\" action=\"/browse\">")
+        b.append("<div class=\"browse\"><form class=\"card side\" method=\"get\" action=\"/browse\" data-live-filter><h2>Search and filter</h2>")
                 .append(View.input("q", "Name, breed or location", "text", c.get("q"), null, false))
                 .append(View.choice("type", "Animal", types, c.get("type"), false))
                 .append(View.choice("listing", "Listing", listings, c.get("listing"), false))
                 .append(View.checkbox("vacc", "Fully vaccinated only", filter.isVaccinatedOnly()))
                 .append(View.checkbox("spay", "Spayed or neutered only", filter.isSpayedNeuteredOnly()))
                 .append("<div class=\"btnrow\">").append(View.button("Apply filters", "btn-p btn-sm"))
-                .append(View.link("/browse", "Clear", "btn-s btn-sm")).append("</div></form>");
+                .append("<a class=\"btn btn-s btn-sm\" href=\"/browse\" data-clear>Clear</a></div></form>");
 
-        b.append("<div class=\"sm\">").append(animals.size()).append(animals.size() == 1 ? " animal" : " animals")
-                .append(" available").append(filtered ? " (filtered)" : "").append("</div>");
-        if (animals.isEmpty()) {
-            b.append(View.notice("No animals match your search.", false));
-        }
+        b.append("<div class=\"results\"><div class=\"resulthead\"><b data-count data-noun=\"animal\">").append(animals.size())
+                .append(animals.size() == 1 ? " animal" : " animals").append(" available").append(filtered ? " (filtered)" : "")
+                .append("</b><a class=\"btn btn-s btn-sm\" href=\"/listings/new\">Post an animal</a></div>");
         List<String> found = new ArrayList<>();
         for (Animal a : animals) {
             found.add(View.animalCard(a, s.posterOf(a)));
         }
-        b.append(View.cards(found));
+        b.append(View.cards(found).replace("<div class=\"cards\">", "<div class=\"cards\" data-card-list>"));
+        b.append("<div").append(animals.isEmpty() ? "" : " hidden").append(" data-empty>")
+                .append(View.empty(View.ICON_SEARCH, "No animals match your search", "Try a different name or breed, or clear the filters.",
+                        "<a class=\"btn btn-s btn-sm\" href=\"/browse\" data-clear>Clear filters</a>")).append("</div>");
+        b.append("</div></div>");
         c.html(View.page(c, "Browse", "Browse animals", null, "browse", b.toString()));
     }
 
@@ -101,14 +103,14 @@ final class AnimalPages {
         User me = c.user();
         boolean mine = a.isPostedBy(me.getID());
 
-        StringBuilder b = new StringBuilder("<div class=\"cols2\"><div class=\"col-stack\">");
+        StringBuilder b = new StringBuilder("<div class=\"detail\"><div class=\"gallery\">");
         List<String> photos = a.getPhotos();
         if (photos.isEmpty()) {
             b.append("<div class=\"ph-ph bigph\">").append(View.icon(View.ICON_PAW)).append("</div>");
         }
         StringBuilder viewer = new StringBuilder();
         if (!photos.isEmpty()) {
-            // CSS-only viewer: each photo has an overlay (id=photo-N) that is shown by :target. No JavaScript.
+            // Each photo has an overlay (id=photo-N) shown by :target, so the viewer works without JavaScript. photo-viewer.js upgrades it (Esc, arrows).
             b.append("<div class=\"heroimg\" id=\"gallery\"><a class=\"zoom\" href=\"#photo-0\" aria-label=\"Open larger photo\"><img class=\"cover\" src=\"")
                     .append(View.esc(View.photoUrl(photos.get(0)))).append("\" alt=\"").append(View.esc(a.getType())).append(" named ")
                     .append(View.esc(a.getName())).append("\"><span class=\"zoomhint\">Click to enlarge</span></a></div>");
@@ -137,7 +139,7 @@ final class AnimalPages {
                 viewer.append("</div>");
             }
         }
-        b.append("</div><div class=\"col-stack\">");
+        b.append("</div><div class=\"apanel\">");
         b.append("<div class=\"row sb g8\"><div><div class=\"h1\">").append(View.esc(a.getName())).append("</div>")
                 .append("<div class=\"m\">").append(View.esc(a.getType())).append(" · ").append(View.esc(a.getBreed()))
                 .append("</div></div>").append(View.statusPill(a.getStatus())).append("</div>");
@@ -146,15 +148,11 @@ final class AnimalPages {
                 .append("</span><span class=\"tag ").append(a.getListingType() == ListingType.ADOPTION ? "t-ad" : "t-re").append("\">")
                 .append(View.esc(a.getListingType())).append("</span></div>");
 
-        b.append("<div class=\"card pad\">")
-                .append(View.kv("Location", a.getLocation()))
-                .append(View.kv("Weight", a.getWeight() + " kg (" + a.getSizeCategory() + ")"))
-                .append(View.kv("Appearance", a.getAppearance()))
-                .append(View.kv("Health condition", a.getHealthCondition()))
-                .append(View.kv("Vaccination", a.getVaccinationStatus().toString()))
-                .append(View.kv("Spayed / neutered", a.isSpayedNeutered() ? "Yes" : "No"))
-                .append(View.kv("Personality", a.getPersonality()))
-                .append(View.kv("Care requirements", a.getCareRequirements()))
+        b.append("<div class=\"facts\">")
+                .append(fact("Location", a.getLocation()))
+                .append(fact("Weight", a.getWeight() + " kg (" + a.getSizeCategory() + ")"))
+                .append(fact("Vaccination", a.getVaccinationStatus().toString()))
+                .append(fact("Spayed / neutered", a.isSpayedNeutered() ? "Yes" : "No"))
                 .append("</div>");
 
         b.append("<div class=\"card pad poster\"><div class=\"cap\" style=\"margin-bottom:8px\">Posted by</div>")
@@ -167,7 +165,7 @@ final class AnimalPages {
         b.append("<div class=\"btnrow\">");
         if (mine) {
             b.append(View.link("/listings/edit?id=" + a.getID(), "Edit listing", "btn-s"))
-                    .append(View.link("/listings/delete?id=" + a.getID(), "Remove", "btn-ds"));
+                    .append("<a class=\"btn btn-ds\" href=\"/listings/delete?id=" + a.getID() + "\" data-confirm=\"Remove this listing and its photos? This cannot be undone.\" data-post=\"/listings/delete\" data-fields=\"id=" + a.getID() + "\">Remove</a>");
             b.append("</div><form class=\"card pad col g12\" method=\"post\" action=\"/listings/status\">").append(View.csrf(c))
                     .append("<input type=\"hidden\" name=\"id\" value=\"").append(a.getID()).append("\">")
                     .append(View.choice("status", "Adoption status", View.enumOptions(AdoptionStatus.values()), a.getStatus().name(), true))
@@ -180,8 +178,22 @@ final class AnimalPages {
             }
             b.append(View.link("/guide?type=" + a.getType().name(), "Care guide for " + a.getType(), "btn-s")).append("</div>");
         }
-        b.append("</div></div>").append(viewer);
+        b.append("</div></div>");
+        b.append("<div class=\"about\">")
+                .append(about("Appearance", a.getAppearance()))
+                .append(about("Health condition", a.getHealthCondition()))
+                .append(about("Personality", a.getPersonality()))
+                .append(about("Care requirements", a.getCareRequirements()))
+                .append("</div>").append(viewer);
         c.html(View.page(c, a.getName(), "Animal profile", mine ? "/listings" : "/browse", mine ? "listings" : "browse", b.toString()));
+    }
+
+    private static String fact(String label, String value) {
+        return "<div class=\"fact\"><span>" + View.esc(label) + "</span><b>" + View.esc(value) + "</b></div>";
+    }
+
+    private static String about(String title, String text) {
+        return "<div class=\"card aboutcard\"><h3>" + View.esc(title) + "</h3><p>" + View.esc(text) + "</p></div>";
     }
 
     // ------------------------------------------------------------ my listings
@@ -189,16 +201,46 @@ final class AnimalPages {
     private void myListings(Ctx c) throws Exception {
         List<Animal> mine = s.animalService.getListingsOf(c.user());
         StringBuilder b = new StringBuilder();
-        b.append("<div class=\"btnrow\">").append(View.link("/listings/new", "Post an animal", "btn-p btn-sm"))
-                .append(View.link("/applications?tab=review", "Review applications", "btn-s btn-sm")).append("</div>");
+        long available = mine.stream().filter(x -> x.getStatus() == AdoptionStatus.AVAILABLE).count();
+        long pending = mine.stream().filter(x -> x.getStatus() == AdoptionStatus.PENDING).count();
+        long adopted = mine.stream().filter(x -> x.getStatus() == AdoptionStatus.ADOPTED).count();
+        b.append("<div class=\"toolbar\"><div class=\"btnrow\">").append(View.link("/listings/new", "+ Post an animal", "btn-p btn-sm"))
+                .append(View.link("/applications?tab=review", "Review applications", "btn-s btn-sm")).append("</div></div>");
+        b.append("<div class=\"statbar\"><div class=\"stat\"><b>").append(available).append("</b><span>Available</span></div>")
+                .append("<div class=\"stat\"><b>").append(pending).append("</b><span>Pending</span></div>")
+                .append("<div class=\"stat\"><b>").append(adopted).append("</b><span>Adopted</span></div></div>");
         if (mine.isEmpty()) {
-            b.append(View.notice("You have not posted any animals yet.", false));
+            b.append(View.empty(View.ICON_PAW, "You have not posted any animals yet",
+                    "Post a dog or cat that needs a new home, and adopters will be able to find it.",
+                    View.link("/listings/new", "Post an animal", "btn-p")));
+        } else {
+            List<String[]> types = new ArrayList<>();
+            types.add(new String[]{"", "Any"});
+            types.addAll(View.enumOptions(AnimalType.values()));
+            List<String[]> statuses = new ArrayList<>();
+            statuses.add(new String[]{"", "All statuses"});
+            statuses.addAll(View.enumOptions(AdoptionStatus.values()));
+            StringBuilder opts = new StringBuilder();
+            for (String[] st : statuses) {
+                opts.append("<option value=\"").append(View.esc(st[0])).append("\">").append(View.esc(st[1])).append("</option>");
+            }
+            b.append("<form class=\"card listfilter\" data-live-filter>")
+                    .append(View.input("q", "Search my listings", "text", "", null, false))
+                    .append(View.choice("type", "Animal", types, "", false))
+                    .append("<div class=\"field\"><label class=\"lbl\" for=\"status\">Status</label><select class=\"input\" id=\"status\" name=\"status\">")
+                    .append(opts).append("</select></div>")
+                    .append("<a class=\"btn btn-s btn-sm\" href=\"/listings\" data-clear>Reset</a></form>");
         }
         List<String> mineCards = new ArrayList<>();
         for (Animal a : mine) {
             mineCards.add(View.animalCard(a));
         }
-        b.append(View.cards(mineCards));
+        if (!mine.isEmpty()) {
+            b.append("<div class=\"sm\" data-count data-noun=\"listing\">").append(mine.size()).append(" listings</div>")
+                    .append(View.cards(mineCards).replace("<div class=\"cards\">", "<div class=\"cards\" data-card-list>"))
+                    .append("<div hidden data-empty>").append(View.empty(View.ICON_SEARCH, "No listings match",
+                            "Try another search or reset the filters.", null)).append("</div>");
+        }
         c.html(View.page(c, "My listings", "My listings", null, "listings", b.toString()));
     }
 
@@ -230,12 +272,19 @@ final class AnimalPages {
             v = valuesOf(editing.toDetails());
         }
         StringBuilder b = new StringBuilder();
-        b.append("<form method=\"post\" action=\"").append(edit ? "/listings/edit" : "/listings/new")
-                .append("\" enctype=\"multipart/form-data\" class=\"card formcard\">").append(View.csrf(c));
+        b.append("<div class=\"postlayout\"><aside class=\"tips\"><h2>").append(edit ? "Update your listing" : "A good listing helps").append("</h2>")
+                .append("<p>Clear details and photos help the right adopter find this animal.</p><ul>")
+                .append("<li><b>1</b><span>Use real, recent photos in good light.</span></li>")
+                .append("<li><b>2</b><span>Be honest about health, vaccines and personality.</span></li>")
+                .append("<li><b>3</b><span>Say what care the animal needs every day.</span></li>")
+                .append("<li><b>4</b><span>You review every application yourself.</span></li></ul>")
+                .append("<div class=\"tipfoot\">Dogs and cats only. Adopters take a readiness assessment before they apply.</div></aside>")
+                .append("<form method=\"post\" action=\"").append(edit ? "/listings/edit" : "/listings/new")
+                .append("\" enctype=\"multipart/form-data\" class=\"card formcard\" data-validate>").append(View.csrf(c));
         if (edit) {
             b.append("<input type=\"hidden\" name=\"id\" value=\"").append(editing.getID()).append("\">");
         }
-        b.append("<section class=\"fsec\"><h3>Basic details</h3><div class=\"fgrid\">")
+        b.append("<section class=\"fsec\"><div class=\"fhead\"><span class=\"fnum\">1</span><h3>Basic details</h3><p>Who is the animal, and is it for adoption or rehoming?</p></div><div class=\"fbody\">")
                 .append(View.choice("type", "Animal type", View.enumOptions(AnimalType.values()), View.val(v, "type"), true))
                 .append(View.input("name", "Name", "text", View.val(v, "name"), null, true))
                 .append(View.input("breed", "Breed", "text", View.val(v, "breed"), "Example: Puspin, Aspin, Shih Tzu", true))
@@ -245,26 +294,27 @@ final class AnimalPages {
                 .append(View.input("weight", "Weight (kg)", "number", View.val(v, "weight"), null, true))
                 .append(View.choice("listing", "Adoption or rehoming", View.enumOptions(ListingType.values()), View.val(v, "listing"), true))
                 .append("</div></section>");
-        b.append("<section class=\"fsec\"><h3>Appearance and health</h3><div class=\"fgrid\">")
+        b.append("<section class=\"fsec\"><div class=\"fhead\"><span class=\"fnum\">2</span><h3>Appearance and health</h3><p>Help adopters picture the animal and understand its health.</p></div><div class=\"fbody\">")
                 .append(View.textarea("appearance", "Appearance", View.val(v, "appearance"), "Color, coat, markings.", true))
                 .append(View.textarea("health", "Health condition", View.val(v, "health"), null, true))
                 .append(View.choice("vacc", "Vaccination status", View.enumOptions(VaccinationStatus.values()), View.val(v, "vacc"), true))
                 .append(View.checkbox("spayed", "Spayed or neutered", "true".equals(View.val(v, "spayed"))))
                 .append("</div></section>");
-        b.append("<section class=\"fsec\"><h3>Personality and care</h3><div class=\"fgrid\">")
+        b.append("<section class=\"fsec\"><div class=\"fhead\"><span class=\"fnum\">3</span><h3>Personality and care</h3><p>Describe the temperament and what the animal needs every day.</p></div><div class=\"fbody\">")
                 .append(View.textarea("personality", "Personality", View.val(v, "personality"), null, true))
                 .append(View.textarea("care", "Care requirements", View.val(v, "care"), "Food, grooming, medicine, space.", true))
                 .append("</div></section>");
-        b.append("<section class=\"fsec\"><h3>Location and photos</h3><div class=\"fgrid\">")
+        b.append("<section class=\"fsec\"><div class=\"fhead\"><span class=\"fnum\">4</span><h3>Location and photos</h3><p>Where the animal is, and clear photos of it.</p></div><div class=\"fbody\">")
                 .append(View.input("location", "Location", "text", View.val(v, "location"), "Barangay, city", true));
         b.append("<div class=\"field\"><label class=\"lbl\" for=\"photos\">Photos")
                 .append(edit ? " <span class=\"m\" style=\"font-weight:400\">(optional)</span>" : "")
                 .append("</label><input class=\"input\" id=\"photos\" name=\"photos\" type=\"file\" multiple accept=\".jpg,.jpeg,.png\"")
-                .append(edit ? "" : " required").append("><div class=\"hint\">")
+                .append(edit ? "" : " required").append(" data-preview=\"photoprev\" data-max-files=\"7\"><div class=\"hint\">")
                 .append(edit ? "Choose new photos only if you want to replace the current ones. " : "")
-                .append("Up to 7 photos, JPG or PNG, 50 MB each.</div></div></div></section>");
+                .append("Up to 7 photos, JPG or PNG, 50 MB each.</div><div class=\"fv-msg\" id=\"photoprev-msg\" hidden></div>")
+                .append("<div class=\"prevbox\" id=\"photoprev\"></div></div></div></section>");
         b.append("<div class=\"formfoot\">").append(View.button(edit ? "Save changes" : "Post animal", "btn-p"))
-                .append(View.link(edit ? "/animal?id=" + editing.getID() : "/listings", "Cancel", "btn-s")).append("</div></form>");
+                .append(View.link(edit ? "/animal?id=" + editing.getID() : "/listings", "Cancel", "btn-s")).append("</div></form></div>");
 
         if (error != null) {
             c.session.setFlash(error, true);
