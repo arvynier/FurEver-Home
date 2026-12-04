@@ -1,3 +1,4 @@
 id,firstname,lastname,email,password_salt,password_hash,mobilenumber,age,address,profilepicturepath,bio,instagram,facebook,public_location,show_location,show_mobile
 1,Pauline Bernadette,Diaz,paulinebernadettediaz14@gmail.com,nhjChPHE16UYmTNsmcmmxg==,sL8W/BjlbAfIdQA3TH14EEAuQ9CPjSJroDc6d6kbC7M=,09949752079,19,"Purok 2, Pagolingin Bata, Lipa City",uploads/profile-099b2ca1-e0d8-4e78-9367-a4dec965b54d.jpg,mingming,diazpauline_,paulinebernadettediaz.3,Lipa City,true,true
 2,Minerva,Rabi,minervarabi@gmail.com,1sqduI4zToO+LsUItvLDvw==,BrTQn9weCesbSgnRK99decEfBNBR3pSDsG4LyXneH4E=,09368803123,19,"Alangilan, Batangas City",uploads/profile-9e16c10c-89fb-4c7a-b305-44bbb577a126.jpg,,,,,false,false
+3,Charles,Panaligan,charles.panaligan03@gmail.com,gg/sjB7IqJNIKS1EPRv8cw==,SmeNCZR/Doj7Yi3ndtYui3eukB9GlbNIPwn9Vz/08tE=,09355352196,18,"San Jose, San Antonio, Quezon",,,,,,false,false
