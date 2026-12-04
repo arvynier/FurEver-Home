@@ -48,6 +48,8 @@ The project aims to:
 
 <b>Current Owner/Rescuer (Animal Posters)</b> – individuals that post animals for adoption or rehoming. They can create and manage animal listings, provide animal information, respond to interested adopters, and approve/reject adoption applications.
 
+<hr>
+
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Main+Features" />
 </h2>
@@ -55,7 +57,30 @@ The project aims to:
 1. User Registration and Login - Lets users create a secure account and log in. A single account supports both adopting and posting animals, so users do not need separate accounts.
 2. Animal Browsing and Profiles - Lets users browse animals available for adoption or rehoming and view each animal’s breed, age, health condition, personality, and care requirements. This helps adopters find animals that fit their situation.
 3. Animal Listing Management - Lets users post animals for adoption, enter complete animal information, and edit or remove their own listings so the information stays accurate.
-4. Adoption Readiness Assessment - Provides a standardized questionnaire  containing questions aimed to assess the adopter's financial capacity, time commitment, living environment, and care experience. Answers are summarized into a readiness result that adopters can see and animal posters can use in their review. The assessment results are added into the application, and adopters are asked first to take the assessment before applying for adoption.
+4. Adoption Readiness Assessment - Provides a standardized questionnaire containing questions aimed to assess the adopter's financial capacity, time commitment, living environment, and care experience. Answers are summarized into a readiness result that adopters can see and animal posters can use in their review. The assessment results are added into the application, and adopters are asked first to take the assessment before applying for adoption.
 5. Adoption Application - Lets users submit an adoption application for a specific animal, together with their assessment results, for the animal poster to review.
 6. Application Management - Lets animal posters review applications alongside assessment results and approve or reject them. Applicants can track the status of their applications.
 7. Responsible Ownership and Cost Guide - Provides basic pet care information and estimated long-term expenses (such as food, veterinary care, and supplies) so users understand the commitment before applying.
+8. Public User Profile - Lets users add a short bio and optional Instagram and Facebook handles, and view other users' public profiles and their available listings. Private details stay hidden: the mobile number is shown only when the user turns it on (off by default, with a privacy warning), and the optional Public Location is separate from the private address.
+9. Animal Photo Viewer - Lets users click an animal's photo to view it enlarged, with previous/next controls and a close (X) button.
+10. Live Search and Filters - Lets users filter the animals by name, breed, location, animal type, listing type, vaccination and spay/neuter status without reloading the page.
+11. Light and Dark Mode - Lets users switch the whole website between a light and a dark theme using a sun/moon toggle, and remembers the choice on the next visit.
+
+<hr>
+
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Technologies+Used" />
+</h2>
+ 
+| Area | Technology |
+|---|---|
+| Language | Java |
+| Web server | JDK built-in |
+| Pages | HTML |
+| Storage | CSV |
+| Styling | CSS |
+| Frontend scripts | Vanilla JavaScript |
+| Tools | VS Code, Git and GitHub |
+
+<hr>
+
