@@ -83,4 +83,58 @@ The project aims to:
 | Tools | VS Code, Git and GitHub |
 
 <hr>
+ 
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Team+Members+and+Roles" />
+</h2>
+ 
+| Member | Role / Main contributions |
+|---|---|
+| Pauline Bernadette Diaz | Core developer: project setup, user registration and login, animal browsing and listing management, edit profile, care and cost guide (dog and cat), README |
+| Charles Panaligan | Developer: adoption readiness assessment, adoption application and application review (models, repositories, services and exceptions) |
+| Minerva Rabi | Developer and UI designer: website redesign, public user profile and bio, photo viewer, frontend JavaScript, GitHub integration |
 
+ <hr>
+ 
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=OOP+Concepts+Demonstrated" />
+</h2>
+
+| Concept | Where it is used |
+|---|---|
+| **Abstraction** | Abstract classes `Animal`, `Person`, `CareGuide` and `CsvRepository<T>` define what subclasses must provide (for example `getType()`, `getRole()`, `getCostItems()`, `toRow()` and `fromRow()`). |
+| **Inheritance** | `Dog` and `Cat` extend `Animal`. `User` extends `Person`. `DogCareGuide` and `CatCareGuide` extend `CareGuide`. `AnimalRepository` and `UserRepository` extend `CsvRepository`. `NotFoundException` and `ValidationException` extend `AdoptionException`. |
+| **Polymorphism** | Subclasses override the abstract methods (`@Override`), so an `Animal` or `CareGuide` can be used without knowing whether it is a dog or a cat. `WebApp` implements the `HttpHandler` interface. |
+| **Encapsulation** | Fields are private and accessed through getters. `PublicProfile` exposes only the fields that are safe to show. `PasswordHasher` hides how passwords are protected. |
+| **Generics** | `CsvRepository<T>` is reused for different record types. |
+| **Custom exceptions** | `AdoptionException`, `NotFoundException` and `ValidationException` report problems clearly. |
+| **Layered design and separation of concerns** | Model, repository, service, utility and web packages each have one responsibility. |
+| **Utility (final) classes** | `InputValidator`, `PasswordHasher` and `FileStorage` hold reusable helpers. |
+
+ <hr>
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Instructions+for+Running+the+Program" />
+</h2>
+ 
+**Requirements:** JDK 17 or newer, and a web browser.
+ 
+1. Download or clone the repository, and open a terminal in the project's root folder (the folder that contains `FurEverHome-main`, `data` and `uploads`).
+2. Compile:
+```
+javac -d out -sourcepath FurEverHome-main/src FurEverHome-main/src/adoption/web/Main.java
+```
+   On Windows, use backslashes (`FurEverHome-main\src\adoption\web\Main.java`).
+3. Run (from the same root folder, so the program can find `data/` and `uploads/`):
+```
+java -cp out adoption.web.Main
+```
+4. Open the address shown in the terminal, usually `http://localhost:8080`. If port 8080 is busy, the program uses the next free port (8081 and so on). Press `Ctrl + C` to stop it.
+5. Click **Create an account** to register, then log in. One account can both post animals and adopt.
+ 
+**If you still see an old design or an old version:** an old server may still be running. Stop all Java processes (Windows: `taskkill /F /IM java.exe`), delete the `out` folder, compile again, and refresh the browser with `Ctrl + Shift + R`.
+ 
+**Tip:** make a copy of the `data` folder before testing, because the program saves directly to the CSV files.
+ 
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Sample+Screenshots" />
+</h2>
