@@ -5,14 +5,21 @@
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Project+Description" />
 </h2>
-<b><i>FurEver Home</i></b> is a Java-based Responsible Animal Adoption and Rehoming System designed to facilitate the adoption/rehoming process while promoting informed and responsible pet ownership. It supports the whole adoption/rehoming process from posting an animal for adoption/rehoming to completing a responsible adoption/rehoming. Specifically, FurEver Home promotes responsible, planned adoption/rehoming by assessing an individual's ability to care for the animal they intend to adopt, and providing information such as the long-term cost of pet ownership. As such, it ensures that animals are adopted by people who are prepared and committed to care for them for life. 
+</p><b><i>FurEver Home</i></b> FurEver Home is a Java-based web application designed to facilitate responsible animal adoption and rehoming while promoting informed and responsible pet ownership. </p>
 
+</p>The system provides a platform where users can browse animals available for adoption or rehoming, create and manage animal listings, and submit applications. It also includes an adoption readiness assessment to help evaluate an applicant's ability to provide proper care for an animal.</p>
+
+</p>In addition, FurEver Home provides dog and cat care guides, including estimated initial, monthly, and long-term ownership expenses. Through these features, the system aims to encourage responsible decisions and help animals find suitable permanent homes.</p>
+
+<hr>
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Problem+being+Addressed" />
 </h2>
-Some animal adoptions/rehoming usually fail because adopters are not ready for the responsibility. They may adopt on impulse, or may lack the necessary resources, money, time, knowledge or living environment to properly care for an animal. Furthermore, shelters, rescuers and rehomers  lack a standardized and efficient process of assessing the adopters’ readiness. As such, this can lead to neglected pets, unsuccessful adoptions, animals being returned to shelters and rescuers, or animal suffering. 
+</p>Some animal adoptions/rehoming usually fail because adopters are not ready for the responsibility. They may adopt on impulse, or may lack the necessary resources, money, time, knowledge or living environment to properly care for an animal. Furthermore, shelters, rescuers and rehomers  lack a standardized and efficient process of assessing the adopters’ readiness. As such, this can lead to neglected pets, unsuccessful adoptions, animals being returned to shelters and rescuers, or animal suffering.</p>  
 
-FurEver Home addresses this problem by providing an adoption/rehoming platform that not only connects animals with potential adopters but also encourages responsible and planned adoption/rehoming through readiness assessments, animal care guidance, and estimated long-term ownership costs. Aside from connecting animals to potential adopters, this project also helps adopters to decide if they are truly ready to commit a pet, and helps rehomers to determine if the adopters can care for them. Shelters/rescuers/rehomers can list animals, while adopters can browse them, provide necessary information and complete a readiness assessment. Therefore, this system is a platform that aims to facilitate responsible animal adoption/rehoming, and ensure that these animals up for adoption/rehoming find their forever home. 
+</p>FurEver Home addresses this problem by providing an adoption/rehoming platform that not only connects animals with potential adopters but also encourages responsible and planned adoption/rehoming through readiness assessments, animal care guidance, and estimated long-term ownership costs. Aside from connecting animals to potential adopters, this project also helps adopters to decide if they are truly ready to commit a pet, and helps rehomers to determine if the adopters can care for them. Shelters/rescuers/rehomers can list animals, while adopters can browse them, provide necessary information and complete a readiness assessment. Therefore, this system is a platform that aims to facilitate responsible animal adoption/rehoming, and ensure that these animals up for adoption/rehoming find their forever home.</p>
+
+<hr>
 
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Problem+Objectives" />
@@ -31,6 +38,8 @@ The project aims to:
 5. Streamline the adoption/rehoming application process by allowing adopters to submit applications with their assessment results, enabling animal posters to review and approve or reject them, and letting applicants track their status.
 6. Facilitate direct communication between adopters and animal posters, shelters, rehomers or rescuers about listings and adoption inquiries.
 7. Promote responsible pet ownership by providing care guides and estimated long-term ownership costs.
+
+<hr>
 
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Target+Users" />
