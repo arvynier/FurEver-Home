@@ -259,7 +259,7 @@ final class ApplicationPages {
                 .append(View.kv("Current status", app.getStatus().name()))
                 .append(View.kv("Date submitted", app.getSubmittedAtText())).append("</div>");
         b.append("</div><div class=\"col-stack\">");
-        int pct = AdoptionAssessment.MAX_SCORE <= 0 ? 0 : app.getAssessmentScore() * 100 / AdoptionAssessment.MAX_SCORE;
+        int pct = app.getAssessmentScore() * 100 / AdoptionAssessment.MAX_SCORE;
         b.append("<div class=\"card pad20 col g16\"><div class=\"cap\">Readiness assessment</div><div class=\"scorehead\"><div class=\"ring\" style=\"--p:")
                 .append(pct).append("\"><i><b>").append(app.getAssessmentScore()).append("</b><span>/").append(AdoptionAssessment.MAX_SCORE)
                 .append("</span></i></div><div><div class=\"h2\">").append(app.getAssessmentScore()).append("/").append(AdoptionAssessment.MAX_SCORE)

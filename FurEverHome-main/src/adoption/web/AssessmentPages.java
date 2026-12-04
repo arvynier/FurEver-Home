@@ -88,7 +88,7 @@ final class AssessmentPages {
     /* Scores of the four categories, the total and the readiness result. */
     static String result(AdoptionAssessment a) {
         int max = AdoptionAssessment.MAX_CATEGORY_SCORE;
-        int pct = AdoptionAssessment.MAX_SCORE <= 0 ? 0 : a.getTotalScore() * 100 / AdoptionAssessment.MAX_SCORE;
+        int pct = a.getTotalScore() * 100 / AdoptionAssessment.MAX_SCORE;
         StringBuilder b = new StringBuilder("<div class=\"card pad20 col g16\"><div class=\"cap\">Your latest result</div><div class=\"resultcard\">");
         b.append("<div class=\"ring\" style=\"--p:").append(pct).append("\"><i><b>").append(a.getTotalScore()).append("</b><span>/")
                 .append(AdoptionAssessment.MAX_SCORE).append("</span></i></div><div class=\"bars\">");
