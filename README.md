@@ -138,10 +138,6 @@ java -cp out adoption.web.Main
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Sample+Screenshots" />
 </h2>
-
-<h2 align="left">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Press+Start+2P&size=12&pause=1000&color=87CEEB&center=false&vCenter=true&width=600&lines=Sample+Screenshots" />
-</h2>
  
  <img width="1897" height="906" alt="Screenshot 2026-12-04 220554" src="https://github.com/user-attachments/assets/1ce79a06-bd15-42ba-aa00-83e427f70183" />
 
